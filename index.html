@@ -136,6 +136,10 @@ label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
 .evlab{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
 .evlab:first-of-type{border-top:0}
 .ev-g{background:#d9f2e3;color:#0f3d24}.ev-y{background:#fff3c4;color:#4a3a00}.ev-r{background:#f9d3d0;color:#5c1410}
+
+.hlp-step{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.hlp-step i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--pri);color:#fff;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px}
+.vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;margin-top:8px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+details.faq{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;background:var(--field)}details.faq summary{cursor:pointer;font-weight:600}details.faq p{margin:8px 0 0;font-size:14px}
 details.tt{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px;background:var(--field)}
 details.tt summary{cursor:pointer;font-weight:600}
 details.tt ol{margin:8px 0 0;padding-left:20px;font-size:13px}
@@ -195,6 +199,7 @@ details.tt ol{margin:8px 0 0;padding-left:20px;font-size:13px}
   <button data-tab="jadwal" class="on">Jadwal</button>
   <button data-tab="booking">Booking</button>
   <button data-tab="evaluasi">Evaluasi</button>
+  <button data-tab="bantuan">Bantuan</button>
   <button data-tab="admin">Admin</button>
   <div id="sideSub"></div>
 </nav>
@@ -295,6 +300,25 @@ details.tt ol{margin:8px 0 0;padding-left:20px;font-size:13px}
       <p class="sub">Terbuka untuk semua pengguna laboratorium (mahasiswa, dosen, peneliti luar, dan lainnya), tidak harus pernah booking. Email apa saja boleh dipakai. Isi hanya untuk laboratorium yang Anda pakai, ±5 menit.</p>
       <div id="evStatus" class="muted">Memuat…</div>
       <a class="btn pri" id="evGo" target="_top" style="display:none;margin-top:10px;text-align:center;text-decoration:none">Buka form evaluasi</a>
+    </div>
+  </section>
+
+  <section id="p-bantuan" class="panel">
+    <div class="card">
+      <b>Pertama kali memakai SiBOLa?</b>
+      <div class="hlp-step"><i>1</i><div>Buka tab <b>Jadwal</b>, pilih laboratorium dan tanggal untuk melihat jam yang masih kosong.</div></div>
+      <div class="hlp-step"><i>2</i><div>Buka tab <b>Booking</b>, isi form (jenis pemohon, lab, tanggal, jam, ruangan/alat, data diri, dosen pembimbing), centang tata tertib, lalu <b>Kirim booking</b>.</div></div>
+      <div class="hlp-step"><i>3</i><div>Tunggu persetujuan pengelola lab. Surat izin (PDF) dan email konfirmasi dikirim ke email Anda.</div></div>
+      <div class="hlp-step"><i>4</i><div>Datang pada jam yang disetujui. Setelah selesai, buka tautan <b>“Selesai memakai”</b> di email untuk mengisi catatan pemakaian.</div></div>
+      <div class="hlp-step"><i>5</i><div>Di akhir semester, isi <b>Evaluasi</b> laboratorium (±5 menit).</div></div>
+    </div>
+    <div class="card" id="hlpVid" style="display:none"><b>Video tutorial</b><div class="vid" id="hlpVidBox"></div><a id="hlpVidLink" target="_blank" rel="noopener" class="muted" style="display:inline-block;margin-top:6px">Buka video di tab baru</a></div>
+    <div class="card" id="hlpBook" style="display:none"><b>Buku panduan</b><p class="sub">Panduan lengkap bergambar, langkah demi langkah.</p><a id="hlpBookGo" class="btn pri" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Buka / unduh buku panduan</a></div>
+    <div class="card">
+      <b>Pertanyaan yang sering muncul (FAQ)</b>
+      <input id="faqQ" type="search" placeholder="Cari masalah, mis. bentrok, email, foto…" style="margin-top:8px">
+      <div id="faqList"><details class="faq"><summary>Alat tidak bisa dicentang</summary><p>Semua unit alat sudah dipakai di jam itu (tulisan merah “tersisa 0”). Ganti jam/tanggal atau pilih alat lain. Cek tab Jadwal.</p></details><details class="faq"><summary>Muncul pesan “Bentrok dengan jadwal …”</summary><p>Jam yang dipilih sudah terisi booking lain. Pilih jam lain; lihat tab Jadwal untuk jam kosong.</p></details><details class="faq"><summary>Muncul pesan “Jam layanan lab 08:00–17:00”</summary><p>Pilih jam mulai dan selesai di dalam jam layanan.</p></details><details class="faq"><summary>Pemakaian saya lebih dari 1 hari</summary><p>Centang “Dipakai lebih dari 1 hari berturut-turut” di form dan isi “Sampai tanggal”. Tidak perlu booking ulang tiap hari. Untuk hari yang tidak berurutan, buat booking terpisah.</p></details><details class="faq"><summary>Surat izin/email belum diterima</summary><p>Booking belum disetujui (status Menunggu), atau email masuk Spam. Pastikan alamat email benar. Bila lebih dari 1 hari kerja, hubungi pengelola lab dengan menyebut ID booking.</p></details><details class="faq"><summary>Salah mengisi email atau data booking</summary><p>Hubungi pengelola lab dengan ID booking agar dibantu, atau ajukan booking baru bila belum disetujui.</p></details><details class="faq"><summary>Lupa/hilang tautan “Selesai memakai”</summary><p>Cari di email dengan subjek “[Booking Lab] Disetujui”. Tautan ada di dalam email tersebut.</p></details><details class="faq"><summary>Halaman “Selesai memakai” bilang belum bisa diisi</summary><p>Catatan baru bisa diisi mulai hari pemakaian. Buka lagi pada hari H.</p></details><details class="faq"><summary>Catatan sudah terkirim tetapi ada yang salah</summary><p>Bila belum diverifikasi laboran, buka tautan yang sama dan kirim ulang. Bila sudah diverifikasi, hubungi pengelola lab.</p></details><details class="faq"><summary>Foto alat tidak muncul / “Memuat foto…”</summary><p>Tunggu beberapa detik dan pastikan internet stabil. Nama dan spesifikasi tetap bisa dipakai untuk memilih. Bila foto kosong terus, beri tahu laboran.</p></details><details class="faq"><summary>Alat kaca/peralatan yang saya pakai tidak ada di daftar</summary><p>Tulis di kolom “Kaca lain di luar daftar” lengkap dengan jumlahnya, dan beri tahu laboran agar daftarnya ditambah.</p></details><details class="faq"><summary>Muncul halaman “Periksa alamatnya” atau tautan tidak bisa dibuka</summary><p>Tautan salah atau sudah tidak berlaku. Buka kembali tautan dari email “[Booking Lab] Disetujui” (jangan menyalin sebagian). Bila tetap gagal, minta pengelola lab mengirim ulang tautan.</p></details><details class="faq"><summary>Tulisan “Pengisian ditutup” pada form evaluasi</summary><p>Periode evaluasi belum dibuka atau sudah berakhir. Tunggu pemberitahuan dari dosen/pengelola lab.</p></details><details class="faq"><summary>Inkubator/kulkas bisa dipesan padahal seluruh ruangan sedang dipakai</summary><p>Benar, untuk alat penyimpan sampel yang diizinkan pengelola. Alat lain tetap mengikuti jadwal seluruh ruangan.</p></details></div>
+      <div id="faqNone" class="muted" style="display:none;margin-top:8px">Tidak ada yang cocok. Hubungi pengelola lab dengan menyebut ID booking Anda.</div>
     </div>
   </section>
 
@@ -481,6 +505,24 @@ const labName = id => (S.init.labs.find(l => l.id === id) || {}).nama || id;
 const kepCls = k => k === 'Penelitian' ? 'pen' : (k === 'Lainnya' ? 'lain' : 'prak');
 
 /* ---------- tabs ---------- */
+
+function bantuanInit(b){
+  b = b || {};
+  const yt = u => { let m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/.exec(u); if(m) return 'https://www.youtube.com/embed/'+m[1];
+    m = /drive\.google\.com\/file\/d\/([\w-]+)/.exec(u); if(m) return 'https://drive.google.com/file/d/'+m[1]+'/preview'; return ''; };
+  if(/^https?:\/\//.test(b.video || '')){
+    $('#hlpVid').style.display = '';
+    const e = yt(b.video), box = $('#hlpVidBox');
+    if(e){ const f = document.createElement('iframe'); f.src = e; f.allowFullscreen = true; f.setAttribute('allow','accelerometer; encrypted-media; picture-in-picture; fullscreen'); f.title = 'Video tutorial SiBOLa'; box.appendChild(f); } else box.style.display = 'none';
+    $('#hlpVidLink').href = b.video;
+  }
+  if(/^https?:\/\//.test(b.panduan || '')){ $('#hlpBook').style.display = ''; $('#hlpBookGo').href = b.panduan; }
+  $('#faqQ').oninput = function(){
+    const q = this.value.trim().toLowerCase(); let n = 0;
+    document.querySelectorAll('#faqList details').forEach(d => { const ok = !q || d.textContent.toLowerCase().includes(q); d.style.display = ok ? '' : 'none'; if(ok) n++; });
+    $('#faqNone').style.display = n ? 'none' : '';
+  };
+}
 document.querySelectorAll('nav button[data-tab]').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav button[data-tab]').forEach(x => x.classList.toggle('on', x === b));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-'+b.dataset.tab));
@@ -1560,6 +1602,7 @@ async function bootLog(token){
     $('#fSelesai').value = t.includes('10:00') ? '10:00' : t[2];
     $('#fTgl').min = S.init.today; $('#fTgl').value = S.init.today;
     buildAlat();
+    bantuanInit(S.init.bantuan);
     $('#loading').style.display = 'none';
     renderJadwal();
   }catch(e){ $('#loading').style.display = 'none'; $('#fatal').textContent = 'Gagal memuat: '+e.message; }
