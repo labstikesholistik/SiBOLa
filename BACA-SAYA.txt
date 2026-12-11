@@ -1,0 +1,16 @@
+PAKET TAMPILAN SiBOLa (GitHub Pages / Netlify / Vercel)
+
+  index.html           tampilan SiBOLa
+  evaluasi/index.html  form evaluasi mahasiswa (alamat: .../evaluasi)
+  api.js               penghubung ke Apps Script (jangan diubah)
+  config.js            alamat backend Apps Script (berakhiran /exec) - cek sama dengan deployment Anda
+  .nojekyll            agar GitHub Pages menyajikan file apa adanya
+
+GitHub Pages:
+ 1. github.com -> New repository, nama mis. "sibola", Public, centang "Add a README".
+ 2. Add file -> Upload files -> seret SEMUA isi folder ini (termasuk folder evaluasi dan file .nojekyll) -> Commit changes.
+ 3. Settings -> Pages -> Source: "Deploy from a branch", Branch: main, folder: / (root) -> Save.
+ 4. Tunggu 1-2 menit; alamat: https://NAMAANDA.github.io/sibola/
+    (alamat paling pendek: beri nama repo NAMAANDA.github.io -> https://NAMAANDA.github.io/)
+ 5. Uji, lalu isi FRONTEND_URL di Code.gs dengan alamat itu (tanpa garis miring di akhir) dan deploy Versi baru.
+Memperbarui tampilan: ganti file di repo (Add file -> Upload files, timpa file lama).
