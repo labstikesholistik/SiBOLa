@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sistem Booking Online Laboratorium (SiBOLa)</title>
+<link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f3f6fb;--card:#fff;--text:#1b2530;--muted:#667085;--line:#e1e6ec;
@@ -188,6 +189,61 @@ details.tt ol{margin:8px 0 0;padding-left:20px;font-size:13px}
 .tbl th{color:var(--muted);font-weight:600;background:var(--bg)}
 .tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:520px){.row2{grid-template-columns:1fr}.tl-lab{width:104px}}
+
+/* ===== TAMPILAN BARU (desain Stitch): navy + biru kobalt, Alata / Instrument Sans ===== */
+:root{
+  --bg:#faf8ff;--card:#fff;--text:#1a1b23;--muted:#434655;--line:#c4c5d7;--soft:#f3f2fe;--soft2:#edeef9;
+  --pri:#0037b0;--pri-t:#fff;--side:#001551;--side2:#002682;--side-t:#fff;--side-m:#b7c4ff;
+  --prak:#006a63;--prak-bg:#ccfbf1;--pen:#c2410c;--pen-bg:#ffedd5;
+  --ok:#006d30;--warn:#9b4500;--bad:#ba1a1a;--field:#fff;
+  --f-head:"Alata","Instrument Sans",system-ui,sans-serif;--f-mono:"Red Hat Mono",ui-monospace,Menlo,monospace
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#0c1020;--card:#151a2e;--text:#e6e8f5;--muted:#aab0c8;--line:#2f3652;--soft:#1b2140;--soft2:#222950;
+  --pri:#8fa8ff;--pri-t:#001551;--side:#060b24;--side2:#141c45;--side-m:#8fa8ff;
+  --prak:#5eead4;--prak-bg:#134e4a;--pen:#fdba74;--pen-bg:#4a2a12;--ok:#4ade80;--warn:#fbbf24;--bad:#ff8a80;--field:#0f1428
+}}
+body{font:15px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg)}
+h1,.phead h2{font-family:var(--f-head);font-weight:400}
+.tl-hr,.item .t{font-family:var(--f-mono);font-weight:500}
+.card,.tl,.gcard,.dk,.dbox,.stat,.tblw{border-color:var(--line)}
+.btn{border-radius:8px}.btn.pri{font-weight:600}
+.dtop{background:var(--soft);color:var(--side)}
+@media(prefers-color-scheme:dark){.dtop{color:var(--text)}}
+.kph{background:var(--soft)}
+.tbl th{background:var(--soft)}
+/* judul halaman */
+.phead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:0 0 16px}
+.phead h2{margin:0;font-size:24px;line-height:1.2}
+.phead p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+/* menu samping (desktop) */
+.shell{max-width:none;margin:0;align-items:stretch}
+.shell main{padding:24px 28px 48px}
+.shell main>section,.shell main>#loading,.shell main>#fatal{max-width:1152px;margin-left:auto;margin-right:auto}
+nav#side{width:256px;border-radius:0;padding:16px;gap:6px;min-height:100vh;top:0;height:100vh;overflow-y:auto}
+nav#side>button{gap:12px;border-radius:4px;font-size:14px;font-weight:600;padding:10px 12px;color:var(--side-t)}
+nav#side>button svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav#side>button.on{background:#fff;color:#0037b0}
+nav#side>button:hover:not(.on){background:var(--side2)}
+.sbrand{display:flex;align-items:center;gap:12px;padding:4px 8px 18px}
+.sbrand .logo{height:38px;padding:3px 5px;border-radius:6px;box-shadow:none}
+.sbrand b{display:block;font:400 17px/1.15 var(--f-head);color:#fff}.sbrand span{display:block;font-size:12px;color:var(--side-m)}
+.sbox{margin-top:auto;background:var(--side2);border-radius:8px;padding:12px}
+.sbox b{display:block;font-size:12px;color:#fff}.sbox span{display:block;font:500 12px var(--f-mono);color:var(--side-m);margin-top:3px}
+#sideSub{border-left-color:rgba(183,196,255,.35)}
+#sideSub button{color:#fff}
+@media(min-width:900px){header{display:none}}
+@media(max-width:899px){
+  header{background:var(--side);max-width:none;padding:14px 16px 12px}
+  header h1{color:#fff;font-size:16px;font-weight:400}
+  nav#side{width:auto;background:var(--side);height:auto;min-height:0;position:sticky;top:0;z-index:20;padding:0 8px;gap:2px;border-bottom:1px solid var(--side2)}
+  nav#side>button{flex:1;justify-content:center;max-width:none;color:var(--side-m);font-size:13px;padding:11px 6px;border-radius:0;border-bottom:2px solid transparent}
+  nav#side>button svg,.sbrand,.sbox{display:none}
+  nav#side>button.on{background:none;color:#fff;border-bottom-color:#fff}
+  nav#side>button:hover:not(.on){background:none}
+  .shell main{padding:16px 16px 40px}
+  .phead h2{font-size:21px}
+}
 </style>
 </head>
 <body>
@@ -196,19 +252,25 @@ details.tt ol{margin:8px 0 0;padding-left:20px;font-size:13px}
 </header>
 <div class="shell">
 <nav id="side">
-  <button data-tab="jadwal" class="on">Jadwal</button>
-  <button data-tab="booking">Booking</button>
-  <button data-tab="evaluasi">Evaluasi</button>
-  <button data-tab="bantuan">Bantuan</button>
-  <button data-tab="admin">Admin</button>
+  <div class="sbrand"><img class="logo" id="sLogo" alt="Logo STIKes Holistik Purwakarta"><div><b>SiBOLa</b><span>STIKes Holistik</span></div></div>
+  <button data-tab="jadwal" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Jadwal</span></button>
+  <button data-tab="booking"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 13v6M9 16h6"/></svg><span>Booking</span></button>
+  <button data-tab="evaluasi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"/></svg><span>Evaluasi</span></button>
+  <button data-tab="bantuan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg><span>Bantuan</span></button>
+  <button data-tab="admin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span>Admin</span></button>
   <div id="sideSub"></div>
+  <div class="sbox"><b>Jam Operasional Lab</b><span id="sJam">—</span></div>
 </nav>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script>(function(){var s=document.querySelector("header .logo"),d=document.getElementById("sLogo");if(s&&d)d.src=s.src;})();</script>
 <main>
   <div id="loading" class="muted">Memuat…</div>
   <div id="fatal" class="err"></div>
 
   <!-- JADWAL -->
   <section id="p-jadwal" class="panel on">
+    <div class="phead"><div><h2>Jadwal Penggunaan Laboratorium</h2><p>Pantau ketersediaan laboratorium dan alat sebelum mengajukan booking.</p></div><button class="btn pri" id="goBook" type="button">+ Ajukan Booking</button></div>
     <div class="bar">
       <button class="btn" id="prev">◀</button>
       <input type="date" id="dpick">
@@ -231,6 +293,7 @@ details.tt ol{margin:8px 0 0;padding-left:20px;font-size:13px}
 
   <!-- BOOKING -->
   <section id="p-booking" class="panel">
+    <div class="phead"><div><h2>Formulir Pengajuan Booking Lab</h2><p>Lengkapi data kegiatan untuk mendapatkan surat izin penggunaan laboratorium.</p></div></div>
     <div id="formWrap" class="card">
       <label style="margin-top:0">Jenis pemohon</label>
       <select id="fJenis"></select>
@@ -295,6 +358,7 @@ details.tt ol{margin:8px 0 0;padding-left:20px;font-size:13px}
   <!-- ADMIN -->
   <!-- EVALUASI LAB (form terpisah: Evaluasi.html, dibuka lewat ?page=evaluasi) -->
   <section id="p-evaluasi" class="panel">
+    <div class="phead"><div><h2>Evaluasi Laboratorium</h2><p>Bantu kami meningkatkan layanan laboratorium.</p></div></div>
     <div class="card" id="evCard">
       <b>Evaluasi laboratorium akhir semester</b>
       <p class="sub">Terbuka untuk semua pengguna laboratorium (mahasiswa, dosen, peneliti luar, dan lainnya), tidak harus pernah booking. Email apa saja boleh dipakai. Isi hanya untuk laboratorium yang Anda pakai, ±5 menit.</p>
@@ -304,6 +368,7 @@ details.tt ol{margin:8px 0 0;padding-left:20px;font-size:13px}
   </section>
 
   <section id="p-bantuan" class="panel">
+    <div class="phead"><div><h2>Bantuan &amp; Panduan</h2><p>Panduan singkat, video tutorial, dan pertanyaan yang sering muncul.</p></div></div>
     <div class="card">
       <b>Pertama kali memakai SiBOLa?</b>
       <div class="hlp-step"><i>1</i><div>Buka tab <b>Jadwal</b>, pilih laboratorium dan tanggal untuk melihat jam yang masih kosong.</div></div>
@@ -323,6 +388,7 @@ details.tt ol{margin:8px 0 0;padding-left:20px;font-size:13px}
   </section>
 
   <section id="p-admin" class="panel">
+    <div class="phead"><div><h2>Pengelola Laboratorium</h2><p>Kelola persetujuan booking, pantau pemakaian, dan kondisi alat.</p></div></div>
     <div id="loginBox" class="card">
       <label style="margin-top:0">PIN admin</label>
       <input type="password" id="pin" autocomplete="off">
@@ -472,8 +538,6 @@ details.tt ol{margin:8px 0 0;padding-left:20px;font-size:13px}
 
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
 
-<script src="config.js"></script>
-<script src="api.js"></script>
 <script>
 const BOOT = (() => { const q = new URLSearchParams(location.search), l = q.get('log') || ''; return { log: /^[A-Za-z0-9-]{8,64}$/.test(l) ? l : '', tab: q.get('tab') || '' }; })();
 const $ = s => document.querySelector(s);
@@ -1603,6 +1667,8 @@ async function bootLog(token){
     $('#fTgl').min = S.init.today; $('#fTgl').value = S.init.today;
     buildAlat();
     bantuanInit(S.init.bantuan);
+    $('#sJam').textContent = 'Setiap hari · '+S.init.jamBuka+' – '+S.init.jamTutup;
+    $('#goBook').onclick = () => document.querySelector('nav [data-tab=booking]').click();
     $('#loading').style.display = 'none';
     renderJadwal();
   }catch(e){ $('#loading').style.display = 'none'; $('#fatal').textContent = 'Gagal memuat: '+e.message; }
