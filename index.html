@@ -244,6 +244,62 @@ nav#side>button:hover:not(.on){background:var(--side2)}
   .shell main{padding:16px 16px 40px}
   .phead h2{font-size:21px}
 }
+
+/* ===== ADMIN (desain dashboard pro) ===== */
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.hact{display:flex;gap:8px;flex-wrap:wrap}.hact .btn{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px}
+nav#side>button .bdg{margin-left:auto;background:#fef3c7;color:#331200;border-radius:99px;min-width:22px;padding:1px 7px;text-align:center;font-size:12px;font-weight:700}
+nav#side>button .bdg{display:inline-block}
+#sideSub{margin:2px 0 4px;padding:0 0 0 24px;border-left:0;gap:2px}
+#sideSub button{padding:8px 12px;border-radius:4px;font-size:13px;font-weight:600;opacity:.9;color:var(--side-m)}
+#sideSub button:hover{background:var(--side2);color:#fff}
+#sideSub button.on{background:#0037b0;color:#fff;opacity:1}
+#sideSub .bdg{background:none;color:var(--side-m);font:500 12px var(--f-mono);padding:0}
+.dctx{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:14px}
+.dctx>span:first-child{display:block;color:var(--muted)}.dctx>span:first-child .ico{margin-right:8px;vertical-align:-4px}.dctx b{color:var(--text)}.dctx>span:first-child b:last-child{color:var(--pri)}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;background:var(--soft2);color:var(--muted)}
+.pill .ico{width:14px;height:14px;vertical-align:-2px}
+.pill.ok,.pill.prak{background:#dcfce7;color:#00210a}.pill.m{background:#fef3c7;color:#331200}.pill.x{background:#ffdad6;color:#93000a}
+.pill.pen{background:#ffedd5;color:#390c00}.pill.lain{background:var(--soft2);color:var(--muted)}.pill.pr{background:none;color:var(--pri);padding:0}
+@media(prefers-color-scheme:dark){.pill.ok,.pill.prak{background:#005323;color:#95f8a7}.pill.m{background:#763300;color:#ffdbca}.pill.x{background:#93000a;color:#ffdad6}.pill.pen{background:#832600;color:#ffdbd0}}
+.dgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media(max-width:1100px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dk{border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-height:92px;transition:border-color .12s}
+.dk .dkh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:14px;font-weight:600;color:var(--muted)}
+.dk .dkh .ico{width:20px;height:20px;margin-top:1px}
+.dk b{font:400 28px/1.15 var(--f-head);color:var(--text);margin-top:auto}
+.dk.al{border-color:#9b4500;background:#fef3c7}.dk.al .dkh{color:#331200}.dk.al b{color:#331200}
+.dk.bd{border-color:var(--bad);background:#ffdad6}.dk.bd .dkh,.dk.bd b{color:#93000a}
+@media(prefers-color-scheme:dark){.dk.al{background:#3a2208;border-color:#b45309}.dk.al .dkh,.dk.al b{color:#ffdbca}.dk.bd{background:#3b0d0d}.dk.bd .dkh,.dk.bd b{color:#ffdad6}}
+.c-pri{color:var(--pri)}.c-prak{color:var(--prak)}.c-pen{color:var(--pen)}.c-warn{color:var(--warn)}.c-ok{color:var(--ok)}
+.dk:hover{outline:0;border-color:var(--pri)}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.qtabs{display:flex;gap:4px;background:var(--soft2);border:1px solid var(--line);border-radius:8px;padding:3px;overflow-x:auto;max-width:100%}
+.qtabs button{flex:none;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.qtabs button.on{background:#0037b0;color:#fff}
+@media(prefers-color-scheme:dark){.qtabs button.on{background:var(--pri);color:var(--pri-t)}}
+.linkb{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600}
+.qi{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.qm{min-width:0;flex:1 1 300px}.qh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.mono{font:500 13px var(--f-mono);color:var(--pri)}
+.qt{font-weight:600;font-size:14px}.qs{font-size:12px;color:var(--muted);margin-top:2px}
+.qa{display:flex;gap:8px;flex:none}.qa .btn{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:7px 12px}.qa .btn .ico{width:16px;height:16px}
+.btn.ok{background:#006d30;border-color:#006d30;color:#fff}
+.qempty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 10px;color:var(--muted);text-align:center}.qempty .ico{width:34px;height:34px;color:var(--ok)}.qempty b{color:var(--text)}
+.dfil{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.dsrch{position:relative;flex:1 1 260px;max-width:440px}.dsrch .ico{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted)}.dsrch input{padding-left:34px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-left:auto;max-width:100%}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;padding:6px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chips button.on{background:#0037b0;border-color:#0037b0;color:#fff}
+@media(prefers-color-scheme:dark){.chips button.on{background:var(--pri);border-color:var(--pri);color:var(--pri-t)}}
+.dcols{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;align-items:start}
+.dbox{border-radius:12px;padding:16px}
+.dbox h3{font:400 18px var(--f-head);padding-bottom:10px;border-bottom:1px solid var(--line);margin:0 0 12px}
+.slist{display:flex;flex-direction:column;gap:8px}
+.sched{display:block;text-align:left;width:100%;font:inherit;color:var(--text);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.sched:hover{border-color:var(--pri)}.sched .sh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:3px}
+.dbox .dl{border:0}
 </style>
 </head>
 <body>
@@ -257,7 +313,7 @@ nav#side>button:hover:not(.on){background:var(--side2)}
   <button data-tab="booking"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 13v6M9 16h6"/></svg><span>Booking</span></button>
   <button data-tab="evaluasi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"/></svg><span>Evaluasi</span></button>
   <button data-tab="bantuan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg><span>Bantuan</span></button>
-  <button data-tab="admin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span>Admin</span></button>
+  <button data-tab="admin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span>Admin</span><span class="bdg" id="bdgAdm" style="display:none"></span></button>
   <div id="sideSub"></div>
   <div class="sbox"><b>Jam Operasional Lab</b><span id="sJam">—</span></div>
 </nav>
@@ -388,7 +444,7 @@ nav#side>button:hover:not(.on){background:var(--side2)}
   </section>
 
   <section id="p-admin" class="panel">
-    <div class="phead"><div><h2>Pengelola Laboratorium</h2><p>Kelola persetujuan booking, pantau pemakaian, dan kondisi alat.</p></div></div>
+    <div class="phead"><div><h2>Pengelola Laboratorium</h2><p>Kelola persetujuan booking, verifikasi selesai pakai, dan pantau kondisi alat laboratorium.</p></div><div class="hact" id="admHdr" style="display:none"><button class="btn pri" id="hBuat" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Buat Booking</button><button class="btn" id="hKeluar" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Keluar</button></div></div>
     <div id="loginBox" class="card">
       <label style="margin-top:0">PIN admin</label>
       <input type="password" id="pin" autocomplete="off">
@@ -940,13 +996,13 @@ $('#pinGo').onclick = async () => {
   $('#pinErr').textContent = ''; S.pin = $('#pin').value;
   try{
     await call('adminGetBookings', S.pin);
-    $('#loginBox').style.display = 'none'; $('#adminBox').style.display = 'block';
+    $('#loginBox').style.display = 'none'; $('#adminBox').style.display = 'block'; $('#admHdr').style.display = '';
     const aLab = $('#aLab'); if(aLab.options.length < 2) S.init.labs.forEach(l => aLab.add(new Option(l.nama, l.id)));
     buildSide(); showAdminSub('d'); dashLoad();
   }catch(e){ $('#pinErr').textContent = e.message; S.pin = null; }
 };
 $('#aLab').onchange = adminLoad; $('#aFilter').onchange = adminLoad; $('#aReload').onclick = () => adminLoad(true);
-$('#aOut').onclick = () => { S.pin = null; S.adm = null; $('#pin').value = ''; $('#hOut').innerHTML = ''; $('#rOut').innerHTML = ''; $('#kList').innerHTML = ''; $('#eOut').innerHTML = ''; K.loaded = false; K.items = []; $('#bOk').style.display = 'none'; $('#bErr').textContent = ''; showAdminSub('d'); $('#sideSub').innerHTML = ''; $('#sideSub').classList.remove('on'); $('#dOut').innerHTML = ''; $('#adminBox').style.display = 'none'; $('#loginBox').style.display = 'block'; };
+$('#aOut').onclick = () => { $('#admHdr').style.display = 'none'; const ab = $('#bdgAdm'); if(ab) ab.style.display = 'none'; S.pin = null; S.adm = null; $('#pin').value = ''; $('#hOut').innerHTML = ''; $('#rOut').innerHTML = ''; $('#kList').innerHTML = ''; $('#eOut').innerHTML = ''; K.loaded = false; K.items = []; $('#bOk').style.display = 'none'; $('#bErr').textContent = ''; showAdminSub('d'); $('#sideSub').innerHTML = ''; $('#sideSub').classList.remove('on'); $('#dOut').innerHTML = ''; $('#adminBox').style.display = 'none'; $('#loginBox').style.display = 'block'; };
 
 /* ---------- evaluasi lab (publik: tautan ke form) ---------- */
 function evInit(){
@@ -955,7 +1011,7 @@ function evInit(){
   if(!e.siap){ st.textContent = 'Evaluasi belum disiapkan oleh pengelola lab.'; go.style.display = 'none'; return; }
   st.innerHTML = '<span class="tag '+(e.status === 'Dibuka' ? 'd' : 'm')+'" style="margin-left:0">'+esc(e.status)+'</span> Periode '+esc(e.periode)+
     (e.buka && e.tutup ? ' · dibuka '+esc(tgl(e.buka))+' s.d. '+esc(tgl(e.tutup)) : '');
-  if(e.link && e.status === 'Dibuka'){ go.href = e.link; go.style.display = 'block'; } else go.style.display = 'none';
+  if(e.link && e.status === 'Dibuka'){ go.href = e.link; go.style.display = 'block'; if(!window.__noFwd) window.open(e.link, '_top'); } else go.style.display = 'none';
 }
 
 /* ---------- evaluasi lab (admin) ---------- */
@@ -1179,30 +1235,83 @@ async function dashLoad(force){
     const tm = pd(today).getMonth(), ty = pd(today).getFullYear();
     const sem = tm >= 7 ? 'Ganjil '+ty+'/'+(ty+1) : tm === 0 ? 'Ganjil '+(ty-1)+'/'+ty : 'Genap '+(ty-1)+'/'+ty;
     const bdg = $('#bdgA'); if(bdg){ bdg.textContent = menunggu.length; bdg.style.display = menunggu.length ? '' : 'none'; }
-    const kp = (n, l, cls, f) => '<button class="dk'+(n && cls ? ' '+cls : '')+'" data-go="'+f+'"><b>'+n+'</b><span>'+l+'</span></button>';
-    const line = b => '<div class="dl"><b>'+esc(b.mulai)+'–'+esc(b.selesai)+'</b> · '+esc(b.lab)+(b.jenis === 'Alat' ? ' — '+esc(b.alat)+(b.catatanAlat ? ' ('+esc(b.catatanAlat)+')' : '') : '')+'<div class="muted">'+esc(b.nama)+' · '+esc(b.keperluan)+(b.judul ? ' · '+esc(b.judul) : '')+'</div></div>';
-    const lineT = b => '<div class="dl"><b>'+esc(label(b.tanggal))+(b.tanggalAkhir && b.tanggalAkhir !== b.tanggal ? ' s.d. '+esc(label(b.tanggalAkhir)) : '')+'</b> · '+esc(b.lab)+'<div class="muted">'+esc(b.nama)+' · '+esc(b.keperluan)+'</div></div>';
-    const lineD = b => '<div class="dl"><b>'+esc(label(b.tanggal))+'</b>, '+esc(b.mulai)+'–'+esc(b.selesai)+' · '+esc(b.lab)+(b.jenis === 'Alat' ? ' — '+esc(b.alat)+(b.catatanAlat ? ' ('+esc(b.catatanAlat)+')' : '') : '')+'<div class="muted">'+esc(b.nama)+'</div></div>';
-    const more = (arr, n) => arr.length > n ? '<div class="muted" style="padding-top:6px">+ '+(arr.length-n)+' lainnya</div>' : '';
-    const box = (t, f, arr, fn, n, kosong) => '<div class="dbox"><h3>'+t+(f ? '<button class="btn" data-go="'+f+'" style="padding:4px 10px;font-size:13px">Lihat semua</button>' : '')+'</h3>'+(arr.length ? arr.slice(0,n).map(fn).join('')+more(arr,n) : '<div class="muted">'+kosong+'</div>')+'</div>';
+    const IC = {
+      hg:'<path d="M6 2h12M6 22h12M7 2v4a5 5 0 0 0 2 4l1 2-1 2a5 5 0 0 0-2 4v4M17 2v4a5 5 0 0 1-2 4l-1 2 1 2a5 5 0 0 1 2 4v4"/>',
+      ev:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>',
+      dr:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h8"/>',
+      rp:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/>',
+      fc:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"/>',
+      al:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11v4M12 18h.01"/>',
+      vf:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+      ck:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+      ok:'<circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/>',
+      go:'<path d="M5 12h14M13 6l6 6-6 6"/>', sr:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+      pl:'<path d="M12 5v14M5 12h14"/>', ot:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>', ch:'<path d="M9 6l6 6-6 6"/>'
+    };
+    const ico = (k, c) => '<svg class="ico'+(c ? ' '+c : '')+'" viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
+    const MON = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    const sd = t => { const d = pd(t); return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear(); };
+    const sdn = t => { const d = pd(t); return d.getDate()+' '+MON[d.getMonth()]; };
+    const kp = (n, l, cls, f, ic, icc) => '<button class="dk'+(n && cls ? ' '+cls : '')+'" data-go="'+f+'"><div class="dkh"><span>'+l+'</span>'+ico(ic, icc)+'</div><b>'+n+'</b></button>';
     const urut = a => a.slice().sort((x,y) => (x.tanggal+x.mulai).localeCompare(y.tanggal+y.mulai));
-    out.innerHTML = '<div class="dtop" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span>Hari ini: <b>'+esc(label(today))+'</b> · Semester <b>'+esc(sem)+'</b></span><button class="btn" id="dKeluar" style="padding:4px 12px">Keluar</button></div>'+
+    const what = b => esc(b.lab)+(b.jenis === 'Alat' ? ' — '+esc(b.alat)+(b.catatanAlat ? ' ('+esc(b.catatanAlat)+')' : '') : '');
+    const rentang = b => b.tanggalAkhir && b.tanggalAkhir !== b.tanggal ? sd(b.tanggal)+' s.d. '+sd(b.tanggalAkhir) : sd(b.tanggal);
+    const kepCls = k => /praktikum/i.test(k) ? 'prak' : /penelitian/i.test(k) ? 'pen' : 'lain';
+    const D = { tab: 'verif', q: '', lab: '' };
+    const tabs = [
+      ['verif','Perlu Verifikasi',urut(verif),'Perlu verifikasi','m','Semua catatan Selesai memakai sudah diverifikasi.','Verifikasi'],
+      ['Menunggu','Menunggu Persetujuan',urut(menunggu),'Menunggu persetujuan','m','Semua pengajuan baru sudah diproses.','Tinjau'],
+      ['belum','Belum Isi Selesai',urut(belum),'Belum mengisi','x','Semua pemakai sudah mengisi Selesai memakai.','Buka'],
+      ['bg','Alat Belum Diganti',urut(bg),'Alat belum diganti','x','Tidak ada alat pecah/hilang yang belum diganti.','Tinjau']
+    ];
+    const qItem = (b, t) => '<div class="qi"><div class="qm"><div class="qh"><span class="pill '+t[4]+'">'+t[3]+'</span><span class="mono">'+(t[0] === 'Menunggu' ? esc(rentang(b)) : esc(sd(b.tanggal))+' · '+esc(b.mulai)+'–'+esc(b.selesai))+'</span></div>'+
+      '<div class="qt">'+what(b)+'</div><div class="qs">'+esc(b.nama)+' · '+esc(b.keperluan)+(b.judul ? ' · '+esc(b.judul) : '')+'</div></div>'+
+      '<div class="qa"><button class="btn ok" data-qgo="'+t[0]+'">'+ico('ok')+t[6]+'</button><button class="btn" data-det="'+esc(b.id)+'">Detail</button></div></div>';
+    const match = b => (!D.lab || b.labId === D.lab) && (!D.q || (b.nama+' '+b.lab+' '+(b.alat || '')+' '+(b.judul || '')+' '+(b.keperluan || '')).toLowerCase().includes(D.q));
+    const sch = (b, long) => '<button class="sched" data-det="'+esc(b.id)+'"><div class="sh"><span class="mono">'+(long ? esc(sdn(b.tanggal))+' · ' : '')+esc(b.mulai)+'–'+esc(b.selesai)+'</span>'+(long ? '' : '<span class="pill '+kepCls(b.keperluan)+'">'+esc(b.keperluan)+'</span>')+'</div><div class="qt">'+what(b)+'</div><div class="qs">'+esc(b.nama)+(b.judul ? ' · '+esc(b.judul) : '')+'</div></button>';
+    const drawQueue = () => {
+      const t = tabs.filter(x => x[0] === D.tab)[0], arr = t[2];
+      $('#dQtabs').innerHTML = tabs.map(x => '<button class="'+(x[0] === D.tab ? 'on' : '')+'" data-qt="'+x[0]+'">'+x[1]+' ('+x[2].length+')</button>').join('');
+      $('#dQbody').innerHTML = arr.length ? arr.slice(0,5).map(b => qItem(b, t)).join('')+(arr.length > 5 ? '<div class="muted" style="padding:4px 2px">+ '+(arr.length-5)+' lainnya, buka “Lihat semua”.</div>' : '') : '<div class="qempty">'+ico('ok')+'<b>'+t[5]+'</b></div>';
+      $('#dQall').onclick = () => goA(D.tab);
+      $('#dQtabs').querySelectorAll('[data-qt]').forEach(x => x.onclick = () => { D.tab = x.dataset.qt; drawQueue(); });
+      $('#dQbody').querySelectorAll('[data-qgo]').forEach(x => x.onclick = () => goA(x.dataset.qgo));
+      bindDet($('#dQbody'));
+    };
+    const drawSched = () => {
+      const a = urut(hariIni).filter(match), c = urut(depan).filter(match);
+      $('#dCntHari').textContent = a.length+' Sesi'; $('#dCntDepan').textContent = c.length+' Sesi';
+      $('#dHari').innerHTML = a.length ? a.slice(0,10).map(b => sch(b,false)).join('') : '<div class="muted">Tidak ada booking disetujui hari ini.</div>';
+      $('#dDepan').innerHTML = c.length ? c.slice(0,12).map(b => sch(b,true)).join('')+(c.length > 12 ? '<div class="muted" style="padding-top:6px">+ '+(c.length-12)+' lainnya</div>' : '') : '<div class="muted">Belum ada booking dalam 7 hari ke depan.</div>';
+      bindDet($('#dHari')); bindDet($('#dDepan'));
+    };
+    const byId = {}; all.concat(pub).forEach(b => { byId[b.id] = b; });
+    const bindDet = root => root.querySelectorAll('[data-det]').forEach(x => x.onclick = () => {
+      const b = byId[x.dataset.det]; if(!b) return;
+      const rows = [['Lab', b.lab], ['Tanggal', rentang(b)], ['Jam', b.mulai+' – '+b.selesai], ['Dipesan', b.jenis === 'Alat' ? 'Alat: '+b.alat : 'Seluruh ruangan'], ['Pengaturan alat', b.catatanAlat], ['Keperluan', b.keperluan], ['Judul / MK', b.judul], ['Pemesan', b.nama], ['Institusi', b.institusi], ['Peserta', b.peserta], ['Status', b.status]].filter(r => r[1]);
+      showModal('<div class="kv">'+rows.map(r => '<b>'+r[0]+'</b><span>'+esc(r[1])+'</span>').join('')+'</div><button class="btn" style="margin-top:14px;width:100%" onclick="document.getElementById(\'ov\').classList.remove(\'on\')">Tutup</button>');
+    });
+    const labs = S.init.labs || [];
+    const aksi = menunggu.length + verif.length;
+    const ab = $('#bdgAdm'); if(ab){ ab.textContent = aksi; ab.style.display = aksi ? '' : 'none'; }
+    out.innerHTML = '<div class="dctx"><span>'+ico('dr')+'Hari ini: <b>'+esc(label(today))+'</b> · Semester <b>'+esc(sem)+'</b></span><span class="pill ok">'+ico('ok')+'Terhubung ke Spreadsheet</span></div>'+
       '<div class="dgrid">'+
-        kp(menunggu.length,'Menunggu persetujuan','al','Menunggu')+
-        kp(hariIni.length,'Booking hari ini','','_hari')+
-        kp(depan.length,'7 hari ke depan','','_depan')+
-        kp(verif.length,'Selesai memakai perlu diverifikasi','al','verif')+
-        kp(belum.length,'Belum mengisi Selesai memakai','al','belum')+
-        kp(bg.length,'Alat pecah/hilang belum diganti','bd','bg')+
-        kp(tg.length,'… lewat batas penggantian','bd','tg')+
-        kp(kend.length,'Kendala dilaporkan','','kend')+
-      '</div><div class="dcols">'+
-      box('Menunggu persetujuan','Menunggu',urut(menunggu),lineT,6,'Tidak ada booking yang menunggu.')+
-      box('Booking hari ini',null,urut(hariIni),line,8,'Tidak ada booking disetujui hari ini.')+
-      box('7 hari ke depan',null,urut(depan),lineD,8,'Belum ada booking dalam 7 hari ke depan.')+
-      box('Perlu tindak lanjut','verif',urut(verif.concat(bg.filter(b => verif.indexOf(b) < 0))),b => '<div class="dl"><b>'+esc(b.nama)+'</b> · '+esc(b.lab)+' · '+esc(label(b.tanggal))+'<div class="muted">'+(bg.indexOf(b) >= 0 ? 'Alat pecah/hilang belum diganti' : 'Catatan Selesai memakai belum diverifikasi')+'</div></div>',6,'Tidak ada yang perlu ditindaklanjuti.')+
-      '</div>';
-    $('#dKeluar').onclick = () => $('#aOut').click();
+        kp(menunggu.length,'Menunggu persetujuan','al','Menunggu','hg','c-pri')+
+        kp(hariIni.length,'Booking hari ini','','_hari','ev','c-prak')+
+        kp(depan.length,'7 hari ke depan','','_depan','dr','c-pri')+
+        kp(kend.length,'Kendala dilaporkan','','kend','rp','c-pen')+
+        kp(verif.length,'Selesai memakai perlu diverifikasi','al','verif','fc','c-warn')+
+        kp(belum.length,'Belum mengisi Selesai memakai','al','belum','al','c-warn')+
+        kp(bg.length,'Alat pecah/hilang belum diganti','bd','bg','vf','c-ok')+
+        kp(tg.length,'Lewat batas penggantian','bd','tg','ck','c-pri')+
+      '</div>'+
+      '<section class="qcard"><div class="qtop"><div class="qtabs" id="dQtabs" role="tablist"></div><button class="linkb" id="dQall">Lihat semua '+ico('go')+'</button></div><div id="dQbody"></div></section>'+
+      '<div class="dfil"><div class="dsrch">'+ico('sr')+'<input id="dQ" type="search" placeholder="Cari pemohon, lab, atau alat..."></div><div class="chips" id="dChips"><button class="on" data-l="">Semua Lab</button>'+labs.map(l => '<button data-l="'+esc(l.id)+'">'+esc(l.nama)+'</button>').join('')+'</div></div>'+
+      '<div class="dcols"><section class="dbox"><h3>Booking Hari Ini <span class="pill ok" id="dCntHari"></span></h3><div id="dHari" class="slist"></div></section>'+
+      '<section class="dbox"><h3>7 Hari Ke Depan <span class="pill pr" id="dCntDepan"></span></h3><div id="dDepan" class="slist"></div></section></div>';
+    drawQueue(); drawSched();
+    $('#dQ').oninput = function(){ D.q = this.value.trim().toLowerCase(); drawSched(); };
+    $('#dChips').querySelectorAll('button').forEach(x => x.onclick = () => { D.lab = x.dataset.l; $('#dChips').querySelectorAll('button').forEach(y => y.classList.toggle('on', y === x)); drawSched(); });
     out.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
       const f = b.dataset.go;
       if(f === '_hari' || f === '_depan'){ $('#aLab').value = ''; $('#aFilter').value = 'Disetujui'; $('#sA').click(); }
@@ -1266,6 +1375,8 @@ function showAdminSub(w){
 }
 function setYear(){ const y = S.init.today.slice(0,4); $('#rFrom').value = y+'-01-01'; $('#rTo').value = y+'-12-31'; }
 $('#sD').onclick = () => { showAdminSub('d'); dashLoad(); };
+$('#hBuat').onclick = () => $('#sB').click();
+$('#hKeluar').onclick = () => $('#aOut').click();
 
 $('#sA').onclick = () => { showAdminSub('a'); adminLoad(); };
 $('#sR').onclick = () => { showAdminSub('r'); if(!$('#rFrom').value) setYear(); riwayatInit(); };
@@ -1650,7 +1761,7 @@ async function bootLog(token){
 /* ---------- boot ---------- */
 (async function boot(){
   if(BOOT.log){ return bootLog(BOOT.log); }
-  if(BOOT.tab === 'evaluasi'){ const b = document.querySelector('nav [data-tab=evaluasi]'); if(b) setTimeout(() => b.click(), 0); }
+  if(['jadwal','booking','evaluasi','bantuan','admin'].indexOf(BOOT.tab) >= 0){ const b = document.querySelector('nav [data-tab='+BOOT.tab+']'); if(b) setTimeout(() => b.click(), 0); }
   try{
     S.init = await call('getInit');
     document.title = S.init.appName; $('#title').textContent = S.init.appName;

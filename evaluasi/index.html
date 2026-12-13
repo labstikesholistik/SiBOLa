@@ -47,10 +47,64 @@ button.go[disabled]{opacity:.6;cursor:default}
 details{margin:8px 0 0}
 summary{cursor:pointer;color:var(--mut)}
 [hidden]{display:none!important}
+
+/* ===== tampilan shell (sidebar navy + kartu bernomor) ===== */
+:root{--navy2:#002682;--side-m:#b7c4ff;--f-head:Alata,"Instrument Sans",system-ui,sans-serif}
+body{font-size:15px}
+.shell{display:flex;min-height:100vh}
+aside#side{width:256px;flex:none;background:var(--navy);color:#fff;padding:16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.sbrand{display:flex;align-items:center;gap:12px;padding:4px 8px 18px}
+.sbrand img{height:38px;width:auto;background:#fff;border-radius:6px;padding:3px 5px}
+.sbrand b{display:block;font:400 17px/1.15 var(--f-head)}.sbrand span{display:block;font-size:12px;color:var(--side-m)}
+aside#side a.nv{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:4px}
+aside#side a.nv svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+aside#side a.nv:hover{background:var(--navy2)}
+aside#side a.nv.on{background:#fff;color:#0037b0}
+.sbox{margin-top:auto;background:var(--navy2);border-radius:8px;padding:12px}
+.sbox b{display:block;font-size:12px}.sbox span{display:block;font:500 12px ui-monospace,Menlo,monospace;color:var(--side-m);margin-top:3px}
+.mhead{display:none}
+main{flex:1;min-width:0;max-width:none;margin:0;padding:24px 28px 48px}
+#app{max-width:1000px;margin:0 auto}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px 16px;margin:0 0 16px}
+.phead h1{font:400 24px/1.2 var(--f-head);margin:0}.phead p{margin:4px 0 0;color:var(--mut);font-size:14px;max-width:640px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 12px;font-size:12px;font-weight:600;background:#dcfce7;color:#00210a}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:#006d30}
+@media(prefers-color-scheme:dark){.pill{background:#005323;color:#95f8a7}}
+section{border-radius:12px;padding:18px}
+section>h2{font:400 18px var(--f-head);margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.scale{display:flex;flex-wrap:wrap;gap:8px}
+.scale .opt{position:relative;flex:1 1 84px;flex-direction:column;justify-content:center;text-align:center;gap:2px;padding:10px 6px;border-radius:8px;background:var(--card)}
+.scale .opt input{position:absolute;opacity:0;pointer-events:none}
+.scale .opt b{font-size:17px;font-weight:600}.scale .opt small{font-size:11px;color:var(--mut)}
+.scale .opt:has(input:checked){background:#0037b0;border-color:#0037b0;color:#fff}
+.scale .opt:has(input:checked) small{color:#dbe3ff}
+.scale .opt:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+@media(prefers-color-scheme:dark){.scale .opt:has(input:checked){background:var(--acc);border-color:var(--acc);color:var(--accInk)}.scale .opt:has(input:checked) small{color:var(--accInk)}}
+.opt{border-radius:8px}
+.q{margin-top:18px}.scale{margin-bottom:4px}
+button.go{width:auto;min-width:200px;padding:12px 28px;border-radius:8px;background:#0037b0;color:#fff}
+.gorow{display:flex;justify-content:flex-end;border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
+@media(prefers-color-scheme:dark){button.go{background:var(--acc);color:var(--accInk)}}
+@media(max-width:899px){
+  .shell{display:block}aside#side{display:none}
+  .mhead{display:block;background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+  .mhead .t{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 10px}
+  .mhead h2{margin:0;font:400 16px/1.25 var(--f-head)}.mhead img{height:34px;background:#fff;border-radius:6px;padding:3px 5px}
+  .mhead nav{display:flex;overflow-x:auto;padding:0 8px;border-bottom:1px solid var(--navy2)}
+  .mhead nav a{flex:1;text-align:center;white-space:nowrap;color:var(--side-m);text-decoration:none;font-size:13px;font-weight:600;padding:11px 6px;border-bottom:2px solid transparent}
+  .mhead nav a.on{color:#fff;border-bottom-color:#fff}
+  main{padding:16px 16px 40px}.phead h1{font-size:21px}
+  button.go{width:100%}
+}
 </style>
 </head>
 <body>
+<div class="shell">
+<aside id="side"><div class="sbrand"><img id="lg1" alt="Logo STIKes Holistik"><div><b>SiBOLa</b><span>STIKes Holistik</span></div></div><div id="nav1"></div><div class="sbox"><b>Jam Operasional Lab</b><span id="jam1">Setiap hari</span></div></aside>
+<div style="flex:1;min-width:0">
+<div class="mhead"><div class="t"><h2>Sistem Booking Online Laboratorium (SiBOLa)</h2><img id="lg2" alt="Logo STIKes Holistik"></div><nav id="nav2"></nav></div>
 <main id="app"><p>Memuat...</p></main>
+</div></div>
 <script src="../config.js"></script>
 <script src="../api.js"></script>
 <script>
@@ -66,6 +120,23 @@ summary{cursor:pointer;color:var(--mut)}
   ];
   var S = { jenis: '', prodi: '', semester: '', labs: [], preset: [], ans: {}, kend: {}, pen: {}, kh: {}, um: {} };
   var $ = {};
+
+  var NAV = [['jadwal','Jadwal','<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'],['booking','Booking','<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 13v6M9 16h6"/>'],['evaluasi','Evaluasi','<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"/>'],['bantuan','Bantuan','<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>'],['admin','Admin','<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>']];
+  function buildNav(home) {
+    var base = home || (/\/evaluasi\/?$/.test(location.pathname) ? '../' : '');
+    var sep = base.indexOf('?') < 0 ? '?' : '&';
+    var n1 = clear(document.getElementById('nav1')), n2 = clear(document.getElementById('nav2'));
+    NAV.forEach(function (n) {
+      var href = n[0] === 'evaluasi' ? '#' : (base ? base + sep + 'tab=' + n[0] : '#');
+      var a = h('a', { class: 'nv' + (n[0] === 'evaluasi' ? ' on' : ''), href: href, target: '_top' });
+      a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + n[2] + '</svg>';
+      a.appendChild(h('span', { text: n[1] }));
+      n1.appendChild(a);
+      n2.appendChild(h('a', { class: n[0] === 'evaluasi' ? 'on' : '', href: href, target: '_top', text: n[1] }));
+    });
+  }
+  document.getElementById('lg1').src = LOGO; document.getElementById('lg2').src = LOGO;
+  buildNav('');
 
   function h(tag, props) {
     var e = document.createElement(tag);
@@ -102,12 +173,12 @@ summary{cursor:pointer;color:var(--mut)}
     options.forEach(function (o) {
       var inp = h('input', { type: 'radio', name: name, value: String(o.v), checked: String(value) === String(o.v) });
       inp.addEventListener('change', function () { onchange(o.v); });
-      box.appendChild(h('label', { class: 'opt' }, inp, h('span', { text: o.label })));
+      box.appendChild(o.sub ? h('label', { class: 'opt' }, inp, h('b', { text: String(o.num) }), h('small', { text: o.sub })) : h('label', { class: 'opt' }, inp, h('span', { text: o.label })));
     });
     return box;
   }
   function scaleOptions(extra) {
-    var o = SKALA.map(function (t, i) { return { v: i + 1, label: (i + 1) + ' ' + t }; });
+    var o = SKALA.map(function (t, i) { return { v: i + 1, label: (i + 1) + ' ' + t, num: i + 1, sub: t }; });
     if (extra) o.push({ v: extra, label: extra });
     return o;
   }
@@ -135,10 +206,12 @@ summary{cursor:pointer;color:var(--mut)}
   function init(c) {
     cfg = c;
     var app = clear(document.getElementById('app'));
-    app.appendChild(h('div', { class: 'brand' },
-      h('h1', {}, 'Evaluasi Laboratorium', h('small', { text: 'Sistem Booking Online Laboratorium (SiBOLa)' })),
-      h('img', { class: 'logo', alt: 'Logo STIKes Holistik Purwakarta', src: LOGO })));
-    app.appendChild(h('p', { class: 'sub', text: 'Periode ' + (cfg.periode || '-') + '. Jawaban Anda dipakai untuk memperbaiki fasilitas dan layanan laboratorium.' }));
+    buildNav(cfg.home || '');
+    if (cfg.jam) document.getElementById('jam1').textContent = 'Setiap hari · ' + cfg.jam;
+    app.appendChild(h('div', { class: 'phead' },
+      h('div', {}, h('h1', { text: 'Evaluasi Laboratorium Akhir Semester' }),
+        h('p', { text: 'Terbuka untuk semua pengguna laboratorium (mahasiswa, dosen, peneliti luar, dan lainnya), tidak harus pernah booking. Isi hanya untuk lab yang Anda pakai (±5 menit). Jawaban dipakai untuk memperbaiki fasilitas dan layanan.' })),
+      h('span', { class: 'pill', text: (cfg.terbuka ? 'Periode Aktif' : 'Periode') + ' · ' + (cfg.periode || '-') })));
     if (!cfg.terbuka) {
       app.appendChild(h('section', {}, h('h2', { text: 'Pengisian ditutup' }),
         h('p', { text: 'Evaluasi dibuka ' + (cfg.buka || '-') + ' sampai ' + (cfg.tutup || '-') + '.' })));
@@ -205,7 +278,7 @@ summary{cursor:pointer;color:var(--mut)}
     $.btn = h('button', { class: 'go', type: 'button', text: 'Kirim evaluasi' });
     $.btn.addEventListener('click', submit);
     app.appendChild(h('div', { class: 'hp' }, $.hp));
-    app.appendChild($.btn);
+    app.appendChild(h('div', { class: 'gorow' }, $.btn));
     $.status = h('p', { class: 'hint', role: 'status' });
     app.appendChild($.status);
 
