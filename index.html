@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<script src="config.js"></script>
+<script src="api.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sistem Booking Online Laboratorium (SiBOLa)</title>
@@ -383,6 +385,49 @@ details.tt{background:var(--soft);border-color:var(--line)}details.tt summary{co
   #fSubmit{width:100%}
   .tbrow{align-items:stretch}.tbcard .bar{flex-wrap:wrap}
 }
+
+/* ===== Rekap redesign ===== */
+#p-admin.rk>.phead{display:none}
+.rkhead{margin-top:0}
+.rkfil{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 16px}
+.rkf1{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.rkf1 .fl{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
+.rkf1 input{min-height:40px}
+.rkf1 .btn,.rkfil .btn{min-height:40px}
+.btn.soft{background:var(--soft2);color:var(--text);border:1px solid var(--line)}
+.rkfil .seg{background:var(--soft2);padding:3px;gap:2px;border-radius:8px}
+.rkfil .seg button{background:none;border-radius:6px;padding:7px 16px;font-weight:600;color:var(--muted)}
+.rkfil .seg button.on{background:#0037b0;color:#fff}
+#rOut .stats.rkkpi{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 16px}
+#rOut .stat{display:grid;grid-template-columns:1fr auto;grid-template-areas:"l i" "n n";gap:10px 6px;padding:14px 16px;border-radius:12px;align-items:start}
+#rOut .stat span{grid-area:l;font-size:12px;font-weight:600;color:var(--muted)}
+#rOut .stat .ico{grid-area:i;width:22px;height:22px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#rOut .stat b{grid-area:n;font-family:Alata,'Instrument Sans',sans-serif;font-weight:400;font-size:30px;line-height:1.1}
+#rOut .stat.amb b{color:#9b4500}#rOut .stat.blu b{color:#0037b0}
+@media(prefers-color-scheme:dark){#rOut .stat.amb b{color:#ffb68a}#rOut .stat.blu b{color:#b7c4ff}}
+.rkrow{display:grid;gap:16px;margin:0 0 16px}
+.rkrow.r1{grid-template-columns:2fr 1fr}.rkrow.r2{grid-template-columns:1fr 1fr}.rkrow.r3{grid-template-columns:repeat(3,minmax(0,1fr))}.rkrow.r4{grid-template-columns:1fr}
+.rkrow>.gcard{margin:0;min-width:0;border-radius:12px;padding:16px}
+.gcard .gh{align-items:flex-start}
+.gcard .gh b{font-family:Alata,'Instrument Sans',sans-serif;font-weight:400;font-size:16px}
+.gcard .gsub{font-size:12px;color:var(--muted);margin-top:2px}
+.gcard .gh .btn{padding:4px 10px;min-height:0;font-size:12px;display:inline-flex;gap:4px;align-items:center;flex:none}
+.gcard .gh .btn.lnk{background:none;border:0;color:#0037b0;font-weight:600;margin-left:auto}
+.gcard .gh .btn .ico{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gcard .gn{background:var(--soft2);border-radius:8px;padding:10px 12px;font-size:13px;margin-top:10px;color:var(--text)}
+#rOut .day-h{font-family:Alata,'Instrument Sans',sans-serif;font-weight:400;font-size:17px}
+.rkhead{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:start}
+.rkhead .hact{grid-column:2;grid-row:1/3;display:flex;gap:8px;align-items:center}
+#gc_semester svg{max-width:640px;margin:0 auto}
+#rOut .stat{align-content:space-between}
+@media(max-width:899px){
+  .rkhead{display:block}#rKeluar{display:none}
+  .rkfil{padding:12px}.rkfil .seg{width:100%}.rkfil .seg button{flex:1}
+  #rOut .stats.rkkpi{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #rOut .stats.rkkpi .stat:nth-child(5){grid-column:1/-1}
+  #rOut .stat b{font-size:26px}
+  .rkrow.r1,.rkrow.r2,.rkrow.r3{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -400,8 +445,6 @@ details.tt{background:var(--soft);border-color:var(--line)}details.tt summary{co
   <div id="sideSub"></div>
   <div class="sbox"><b>Jam Operasional Lab</b><span id="sJam">—</span></div>
 </nav>
-<script src="config.js"></script>
-<script src="api.js"></script>
 <script>(function(){var s=document.querySelector("header .logo"),d=document.getElementById("sLogo");if(s&&d)d.src=s.src;})();</script>
 <main>
   <div id="loading" class="muted">Memuat…</div>
@@ -580,7 +623,20 @@ details.tt{background:var(--soft);border-color:var(--line)}details.tt summary{co
       <div id="aList"></div>
       </div>
       <div id="aRekap" style="display:none">
-        <div class="card" style="margin-bottom:12px">
+        <div class="phead rkhead"><div><h2>Rekap Penggunaan Laboratorium</h2><p id="rkSub">Pilih periode lalu tekan Tampilkan · booking disetujui &amp; laporan kepatuhan.</p></div>
+          <div class="hact"><button class="btn" id="rSheet" type="button"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Tulis ke Google Sheet</button><button class="btn pri" id="rBuat" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Buat Booking</button><button class="btn" id="rKeluar" type="button">Keluar</button></div></div>
+        <div class="rkfil">
+          <div class="rkf1">
+            <span class="fl"><label for="rFrom">Dari</label><input type="date" id="rFrom"></span>
+            <span class="fl"><label for="rTo">Sampai</label><input type="date" id="rTo"></span>
+            <button class="btn pri" id="rGo">Tampilkan</button>
+            <button class="btn soft" id="rYear">Tahun ini</button>
+          </div>
+          <div class="seg" id="rkTog" style="display:none"><button id="rvG" class="on"><svg class="ico" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Grafik</button><button id="rvT"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>Tabel</button></div>
+        </div>
+        <div id="rMsg" class="muted" style="margin:0 0 8px"></div>
+        <div id="rOut"></div>
+        <div class="card" style="margin-top:16px">
           <b>Riwayat jadwal (termasuk arsip)</b>
           <div class="muted" style="font-size:13px">Lihat jadwal tanggal tertentu, juga yang sudah diarsipkan.</div>
           <div class="bar" style="margin:8px 0 0">
@@ -593,19 +649,6 @@ details.tt{background:var(--soft);border-color:var(--line)}details.tt summary{co
           <div id="hMsg" class="muted" style="margin-top:6px"></div>
           <div id="hOut" style="margin-top:8px"></div>
         </div>
-        <div class="card">
-          <div class="row2">
-            <div><label style="margin-top:0">Dari</label><input type="date" id="rFrom"></div>
-            <div><label style="margin-top:0">Sampai</label><input type="date" id="rTo"></div>
-          </div>
-          <div class="bar" style="margin:10px 0 0">
-            <button class="btn" id="rYear">Tahun ini</button>
-            <button class="btn pri" id="rGo">Tampilkan</button>
-            <button class="btn" id="rSheet">Tulis ke Google Sheet</button>
-          </div>
-          <div id="rMsg" class="muted" style="margin-top:8px"></div>
-        </div>
-        <div id="rOut"></div>
       </div>
       <div id="aBuat" style="display:none">
         <div class="card">
@@ -1478,6 +1521,7 @@ $('#hGo').onclick = riwayatLoad; $('#hLab').onchange = riwayatLoad;
 $('#hPrev').onclick = () => riwayatGeser(-1); $('#hNext').onclick = () => riwayatGeser(1);
 /* ---------- rekap ---------- */
 function showAdminSub(w){
+  $('#p-admin').classList.toggle('rk', w === 'r');
   $('#aArsip').style.display = w === 'x' ? 'block' : 'none'; $('#sX').classList.toggle('on', w === 'x');
   $('#aDash').style.display = w === 'd' ? 'block' : 'none'; $('#sD').classList.toggle('on', w === 'd');
   document.querySelectorAll('#sideSub button').forEach(x => x.classList.toggle('on', x.dataset.w === w));
@@ -1492,6 +1536,7 @@ function setYear(){ const y = S.init.today.slice(0,4); $('#rFrom').value = y+'-0
 $('#sD').onclick = () => { showAdminSub('d'); dashLoad(); };
 $('#hBuat').onclick = () => $('#sB').click();
 $('#hKeluar').onclick = () => $('#aOut').click();
+$('#rBuat').onclick = () => $('#sB').click(); $('#rKeluar').onclick = () => $('#aOut').click();
 $('#mKeluar').onclick = () => $('#aOut').click();
 
 $('#sA').onclick = () => { showAdminSub('a'); adminLoad(); };
@@ -1510,7 +1555,7 @@ function tbl(head, rows){
 }
 function renderRekap(r){
   const t = r.total;
-  const stat = (v, l) => '<div class="stat"><b>'+esc(num(v))+'</b><span>'+esc(l)+'</span></div>';
+  const stat = (v, l) => rkStat(num(v), l);
   let h = '<div class="muted" style="margin:6px 0">'+esc(label(r.periode.from))+' s.d. '+esc(label(r.periode.to))+' · dihitung dari booking berstatus Disetujui</div>';
   h += '<div class="stats">'+stat(t.booking,'Booking disetujui')+stat(t.jamBooking,'Total jam booking')+stat(t.praktikum,'Praktikum')+stat(t.penelitian,'Penelitian')+stat(t.lainnya,'Lainnya')+stat(t.penggunaUnik,'Pengguna unik')+'</div>';
   h += '<div class="stats">'+stat(t.catatanDiisi,'Selesai memakai terisi')+stat(t.belumCatat,'Belum mengisi (jadwal lewat)')+stat(t.kendala,'Booking dengan kendala')+stat(t.kejadian,'Alat pecah/hilang (surat)')+stat(t.belumGanti,'Belum diganti')+'</div>';
@@ -1528,9 +1573,11 @@ function renderRekap(r){
   h += '<div class="day-h">Jam booking per bulan</div>'+tbl(['Lab'].concat(ml, ['Total']),
     r.bulan.rows.map(b => [b.nama].concat(b.jam, [Math.round(b.jam.reduce((x,y) => x+y, 0)*100)/100])));
   rekapLast = r;
-  $('#rOut').innerHTML = '<div class="rtog"><button id="rvT" class="on">Tabel</button><button id="rvG">Grafik</button></div>'
-    + '<div id="rvTab">'+h+'</div><div id="rvGraf" style="display:none"></div>';
+  $('#rOut').innerHTML = '<div id="rvTab" style="display:none">'+h+'</div><div id="rvGraf"></div>';
+  $('#rkTog').style.display = '';
+  $('#rkSub').textContent = label(r.periode.from)+' s.d. '+label(r.periode.to)+' · Booking disetujui & laporan kepatuhan.';
   $('#rvT').onclick = () => rekapView('T'); $('#rvG').onclick = () => rekapView('G');
+  rekapView('G');
 }
 let rekapLast = null;
 function rekapView(v){
@@ -1604,35 +1651,108 @@ function gStack(parts){ // [{n,v}] satu batang
   parts.forEach((p,i) => { o += '<rect x="'+(20+i*250)+'" y="62" width="12" height="12" rx="2" fill="'+(i===0?'var(--pri)':'#d97706')+'"/>'+gtx(38+i*250,73,p.n+': '+num(p.v)); });
   return svgWrap(W,90,o);
 }
-function gCard(id,title,svg,note){
-  return '<div class="gcard"><div class="gh"><b>'+esc(title)+'</b><button class="btn" data-dl="'+id+'" style="padding:4px 10px;font-size:12px">⬇ PNG</button></div><div id="gc_'+id+'" data-title="'+esc(title)+'">'+svg+'</div>'+(note?'<div class="gn">'+esc(note)+'</div>':'')+'</div>';
+function gCard(id,title,svg,note,sub,extra){
+  return '<div class="gcard"><div class="gh"><div><b>'+esc(title)+'</b>'+(sub ? '<div class="gsub">'+esc(sub)+'</div>' : '')+'</div>'+(extra || '')+'<button class="btn dl" data-dl="'+id+'" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>PNG</button></div><div id="gc_'+id+'" data-title="'+esc(title)+'">'+svg+'</div>'+(note?'<div class="gn">'+esc(note)+'</div>':'')+'</div>';
+}
+/* ---- desain baru: kartu angka & grafik ---- */
+const numF = v => new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 }).format(v);
+const RKI = {
+  'Booking disetujui':'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>',
+  'Total jam booking':'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  'Pengguna unik':'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20a6.5 6.5 0 0 0-3-5.5"/>',
+  'Kepatuhan selesai memakai':'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"/>',
+  'Utilisasi rata-rata lab':'<path d="M12 14l4-4"/><path d="M3.3 17a10 10 0 1 1 17.4 0"/>'
+};
+function rkStat(v, l, cls){
+  return '<div class="stat'+(cls ? ' '+cls : '')+'"><span>'+esc(l)+'</span>'+(RKI[l] ? '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+RKI[l]+'</svg>' : '')+'<b>'+esc(v)+'</b></div>';
+}
+const GF = 'font-family="ui-monospace,Menlo,Consolas,monospace"';
+const gmono = (x,y,t,o) => gtx(x,y,t,o).replace(/font-family="[^"]*"/,GF);
+const mixBlue = t => { const a = [219,227,255], b = [0,55,176]; return 'rgb('+a.map((c,i) => Math.round(c+(b[i]-c)*t)).join(',')+')'; };
+function gBarsPro(labels, vals, unit){
+  const W = 520, H = 250, L0 = 16, B = 226, T = 46, n = vals.length, mx = Math.max.apply(null, vals.concat([1])), slot = (W-2*L0)/n, bw = Math.min(slot*0.6, 120), mi = vals.indexOf(Math.max.apply(null, vals));
+  let o = '<line x1="'+L0+'" y1="'+B+'" x2="'+(W-L0)+'" y2="'+B+'" stroke="var(--line)"/>';
+  vals.forEach((v,i) => {
+    const hh = v > 0 ? Math.max(3, (B-T)*v/mx) : 0, x = L0+i*slot+(slot-bw)/2, y = B-hh, r = Math.min(8, bw/2, hh);
+    if(hh) o += '<path d="M'+x+' '+B+' V'+(y+r)+' Q'+x+' '+y+' '+(x+r)+' '+y+' H'+(x+bw-r)+' Q'+(x+bw)+' '+y+' '+(x+bw)+' '+(y+r)+' V'+B+' Z" fill="'+mixBlue(Math.pow(v/mx, 0.75))+'"/>';
+    o += gmono(x+bw/2, y-8, numF(v)+(unit ? ' '+unit : ''), {a:'middle', s:12, w:i === mi}) + gtx(x+bw/2, B+22, labels[i], {a:'middle', s:12, c: i === mi ? 'var(--text)' : 'var(--muted)', w:i === mi});
+  });
+  return svgWrap(W,H,o);
+}
+function gDonutPro(items, centerLabel){
+  const tot = items.reduce((a,i) => a+i.v, 0), W = 360, cx = 180, cy = 112, R = 92, r0 = 66;
+  if(!tot) return svgWrap(W,80,gtx(20,40,'Belum ada data'));
+  let a0 = -Math.PI/2, o = '';
+  const p = (r,a) => (cx+r*Math.cos(a)).toFixed(2)+' '+(cy+r*Math.sin(a)).toFixed(2);
+  items.forEach(it => { if(!it.v) return; const a1 = a0 + it.v/tot*2*Math.PI, big = (a1-a0) > Math.PI ? 1 : 0;
+    if(it.v === tot) o += '<circle cx="'+cx+'" cy="'+cy+'" r="'+((R+r0)/2)+'" fill="none" stroke="'+it.c+'" stroke-width="'+(R-r0)+'"/>';
+    else o += '<path d="M'+p(R,a0)+' A'+R+' '+R+' 0 '+big+' 1 '+p(R,a1)+' L'+p(r0,a1)+' A'+r0+' '+r0+' 0 '+big+' 0 '+p(r0,a0)+' Z" fill="'+it.c+'" stroke="var(--card)" stroke-width="1.5"/>';
+    a0 = a1; });
+  o += gtx(cx, cy+4, numF(tot), {a:'middle', s:30, w:1}) + gtx(cx, cy+26, centerLabel, {a:'middle', s:13, c:'var(--muted)'});
+  items.forEach((it,i) => { const y = 250+i*30;
+    o += '<circle cx="30" cy="'+(y-4)+'" r="5" fill="'+it.c+'"/>' + gtx(46, y, it.n, {s:13}) + gmono(W-24, y, numF(it.v)+' ('+Math.round(it.v/tot*100)+'%)', {a:'end', s:13, w:1}); });
+  return svgWrap(W, 250+items.length*30, o);
+}
+function gHbarPro(items, mxFix, W0){ // [{n, sub, v, right, c}]
+  const W = W0 || 460, rowH = 50, mx = mxFix || Math.max.apply(null, items.map(i => i.v).concat([1])), bw = W-8;
+  let o = '';
+  items.forEach((it,i) => { const y = 6+i*rowH, w = it.v > 0 ? Math.max(6, bw*it.v/mx) : 0, nm = trunc(it.n, 26);
+    o += gtx(4, y+14, nm, {s:13, w:1}) + (it.sub ? gtx(4+nm.length*7.2+8, y+14, it.sub, {s:11, c:'var(--muted)'}) : '') + gmono(W-4, y+14, it.right, {a:'end', s:12})
+      + '<rect x="4" y="'+(y+22)+'" width="'+bw+'" height="10" rx="5" fill="var(--soft2)"/>' + (w ? '<rect x="4" y="'+(y+22)+'" width="'+w+'" height="10" rx="5" fill="'+(it.c || mixBlue(1-i*0.07))+'"/>' : ''); });
+  return svgWrap(W, items.length*rowH+10, o);
+}
+function gStackPro(parts){ // [{n,v,c}]
+  const W = 340, tot = parts.reduce((a,i) => a+i.v, 0), bw = W-8;
+  if(!tot) return svgWrap(W,60,gtx(4,34,'Belum ada data'));
+  let x = 4, o = '<clipPath id="gsp"><rect x="4" y="6" width="'+bw+'" height="26" rx="6"/></clipPath><g clip-path="url(#gsp)">';
+  parts.forEach(p => { const w = bw*p.v/tot; if(w > 0) o += '<rect x="'+x+'" y="6" width="'+w+'" height="26" fill="'+p.c+'"/>'+(w > 34 ? gtx(x+w/2, 24, Math.round(p.v/tot*100)+'%', {a:'middle', s:12, w:1, c:'#fff'}) : ''); x += w; });
+  o += '</g>';
+  let lx = 4; parts.forEach(p => { o += '<circle cx="'+(lx+5)+'" cy="52" r="5" fill="'+p.c+'"/>'+gtx(lx+16, 56, p.n+': '+numF(p.v), {s:12}); lx += 22+(p.n.length+String(p.v).length+3)*7; });
+  return svgWrap(W,70,o);
+}
+function gStatusPro(rows){ // [{n,v,c}]
+  const W = 320, rowH = 40; let o = '';
+  rows.forEach((r,i) => { const y = 6+i*rowH;
+    o += gtx(4, y+24, r.n, {s:14}) + gmono(W-4, y+24, numF(r.v), {a:'end', s:15, w:1, c:r.c}) + (i < rows.length-1 ? '<line x1="4" y1="'+(y+rowH-2)+'" x2="'+(W-4)+'" y2="'+(y+rowH-2)+'" stroke="var(--line)" stroke-dasharray="3 3"/>' : ''); });
+  return svgWrap(W, rows.length*rowH+8, o);
 }
 function renderGrafik(r){
   const t = r.total, per = label(r.periode.from)+' s.d. '+label(r.periode.to);
-  const ml = r.bulan.months.map(m => BULAN[Number(m.slice(5,7))-1].slice(0,3)+' '+m.slice(2,4));
+  const nb = r.bulan.months.length;
+  const ml = r.bulan.months.map(m => nb <= 4 ? BULAN[Number(m.slice(5,7))-1]+' '+m.slice(0,4) : BULAN[Number(m.slice(5,7))-1].slice(0,3)+' '+m.slice(2,4));
   const mv = r.bulan.months.map((m,i) => Math.round(r.bulan.rows.reduce((a,b)=>a+(b.jam[i]||0),0)*100)/100);
   const tot = t.catatanDiisi + t.belumCatat, pat = tot ? Math.round(t.catatanDiisi/tot*100) : 0;
   const ut = r.labs.length ? Math.round(r.labs.reduce((a,l)=>a+l.utilisasi,0)/r.labs.length*100)/100 : 0;
-  const kpi = (v,l) => '<div class="stat"><b>'+esc(num(v))+'</b><span>'+esc(l)+'</span></div>';
-  let h = '<div class="muted" style="margin:6px 0">'+esc(per)+' · Booking disetujui</div><div class="stats">'
-    + kpi(t.booking,'Booking disetujui')+kpi(t.jamBooking,'Total jam booking')+kpi(t.penggunaUnik,'Pengguna unik')+kpi(pat+'%','Kepatuhan selesai memakai')+kpi(ut+'%','Utilisasi rata-rata lab')+'</div><div class="ggrid">';
-  h += gCard('bulan','Jam booking per bulan',gBars(ml,mv),'Total jam semua lab.');
-  h += gCard('lab','Jam terpakai per laboratorium',gHbar(r.labs.map(l=>({n:l.nama,v:l.jamTerpakai,x:l.hariAktif+' hari · '+l.utilisasi+'%'})),'jam'),'Di kanan: hari aktif dan utilisasi (hari buka × '+num(r.jamOperasionalPerHari)+' jam, termasuk akhir pekan).');
-  const top = r.alat.slice().sort((x,y) => (y.booking-x.booking) || (y.jam-x.jam)).filter(x => x.booking > 0).slice(0,10);
-  h += gCard('topalat','10 alat paling sering dipakai',top.length ? gHbar(top.map(x=>({n:x.nama,v:x.booking,x:num(x.jam)+' jam'})),'kali') : svgWrap(560,60,gtx(10,30,'Belum ada data')),'Jumlah pemakaian (booking); di kanan: total jam semua unit.');
   const sm = {}, so = [];
   r.bulan.months.forEach((m,i) => { const y = Number(m.slice(0,4)), mo = Number(m.slice(5,7));
     const g = mo >= 8 ? 'Ganjil '+String(y).slice(2)+'/'+String(y+1).slice(2) : mo === 1 ? 'Ganjil '+String(y-1).slice(2)+'/'+String(y).slice(2) : 'Genap '+String(y-1).slice(2)+'/'+String(y).slice(2);
     if(!sm[g]){ sm[g] = {jam:0,n:0}; so.push(g); } sm[g].jam += mv[i]; sm[g].n++; });
   const part = so.filter(g => sm[g].n < 6);
-  h += gCard('semester','Tren jam booking per semester',gBars(so.map(g => g+(sm[g].n<6?'*':'')), so.map(g => Math.round(sm[g].jam*100)/100)),'Ganjil = Agu–Jan, Genap = Feb–Jul.'+(part.length ? ' * = sebagian bulan semester masuk periode, jadi belum sebanding.' : ''));
-  h += gCard('keperluan','Keperluan pemakaian',gDonut([{n:'Praktikum',v:t.praktikum},{n:'Penelitian',v:t.penelitian},{n:'Lainnya',v:t.lainnya}]),'Jumlah booking.');
-  h += gCard('pemohon','Booking per jenis pemohon',gHbar(r.jenis.map(j=>({n:j.nama,v:j.booking,x:num(j.jam)+' jam'})),'booking'),'');
-  h += gCard('kepatuhan','Kepatuhan pengisian "Selesai memakai"',gStack([{n:'Sudah mengisi',v:t.catatanDiisi},{n:'Belum mengisi',v:t.belumCatat}]),'Booking dengan jadwal yang sudah lewat. Kendala dilaporkan: '+t.kendala+' booking; alat pecah/hilang: '+t.kejadian+' (belum diganti '+t.belumGanti+').');
-  h += gCard('status','Status booking',gHbar([{n:'Disetujui',v:t.booking},{n:'Ditolak',v:t.ditolak},{n:'Dibatalkan',v:t.dibatalkan},{n:'Menunggu',v:t.menunggu}],'booking'),'');
-  h += '</div>';
+  const totJam = Math.round(mv.reduce((a,b) => a+b, 0)*100)/100;
+  const fy = g => { const m = /(Ganjil|Genap) (\d\d)\/(\d\d)/.exec(g); return m ? m[1]+' 20'+m[2]+'/20'+m[3] : g; };
+  let h = '<div class="stats rkkpi">'
+    + rkStat(numF(t.booking),'Booking disetujui')+rkStat(numF(t.jamBooking),'Total jam booking')+rkStat(numF(t.penggunaUnik),'Pengguna unik')
+    + rkStat(pat+'%','Kepatuhan selesai memakai','amb')+rkStat(numF(ut).replace(/$/,'')+'%','Utilisasi rata-rata lab','blu')+'</div>';
+  h += '<div class="rkrow r1">'
+    + gCard('bulan','Jam Booking per Bulan',gBarsPro(ml, mv, nb <= 4 ? 'jam' : ''),'','Total akumulasi jam seluruh laboratorium'+(so.length === 1 ? ' · Semester '+fy(so[0])+': '+numF(sm[so[0]].jam)+' jam' : ''))
+    + gCard('keperluan','Keperluan Pemakaian',gDonutPro([{n:'Penelitian',v:t.penelitian,c:'#a14a00'},{n:'Praktikum',v:t.praktikum,c:'#0037b0'},{n:'Lainnya',v:t.lainnya,c:'#006a63'}],'Booking'),'','Proporsi dari '+numF(t.booking)+' booking disetujui')
+    + '</div>';
+  const top = r.alat.slice().sort((x,y) => (y.booking-x.booking) || (y.jam-x.jam)).filter(x => x.booking > 0).slice(0,10);
+  const topSvg = n => top.length ? gHbarPro(top.slice(0,n).map((x,i) => ({n:(i+1)+'. '+x.nama, v:x.booking, right:numF(x.booking)+' kali · '+numF(x.jam)+' jam', c:i < 3 ? mixBlue(1-i*0.12) : '#006a63'}))) : svgWrap(560,60,gtx(10,30,'Belum ada data'));
+  window.__rkTop = topSvg;
+  h += '<div class="rkrow r2">'
+    + gCard('lab','Jam Terpakai per Laboratorium',gHbarPro(r.labs.map((l,i) => ({n:l.nama, sub:l.hariAktif+' hari aktif', v:l.jamTerpakai, right:numF(l.jamTerpakai)+' jam · '+numF(l.utilisasi)+'%', c:mixBlue(1-i*0.08)}))),'','Total jam terpakai & utilisasi ruang (hari buka × '+num(r.jamOperasionalPerHari)+' jam, termasuk akhir pekan)')
+    + gCard('topalat','Alat Paling Sering Dipakai',topSvg(5),'','Jumlah pemakaian (booking) & total jam semua unit', top.length > 5 ? '<button class="btn lnk" id="topToggle" type="button">Lihat semua '+top.length+'</button>' : '')
+    + '</div>';
+  h += '<div class="rkrow r3">'
+    + gCard('kepatuhan','Kepatuhan "Selesai Memakai"',gStackPro([{n:'Sudah mengisi',v:t.catatanDiisi,c:'#0037b0'},{n:'Belum mengisi',v:t.belumCatat,c:'#a14a00'}]),'Kendala dilaporkan: '+t.kendala+' booking · Alat pecah/hilang: '+t.kejadian+' (belum diganti: '+t.belumGanti+').','Booking dengan jadwal yang sudah lewat periode')
+    + gCard('status','Status Booking',gStatusPro([{n:'Disetujui',v:t.booking,c:'#006d30'},{n:'Ditolak',v:t.ditolak,c:'#ba1a1a'},{n:'Dibatalkan',v:t.dibatalkan,c:'#9b4500'},{n:'Menunggu',v:t.menunggu,c:'var(--muted)'}]),'','Total '+numF(t.booking+t.ditolak+t.dibatalkan+t.menunggu)+' pengajuan pada rentang ini')
+    + gCard('pemohon','Booking per Jenis Pemohon',gHbarPro(r.jenis.map((j,i) => ({n:j.nama, v:j.booking, right:numF(j.booking)+' · '+numF(j.jam)+' jam', c:i === 0 ? '#0037b0' : '#006a63'})),0,340),'','Distribusi peminjam (booking) & total jam')
+    + '</div>';
+  h += '<div class="rkrow r4">'+gCard('semester','Tren Jam Booking per Semester',gBarsPro(so.map(g => g+(sm[g].n<6?'*':'')), so.map(g => Math.round(sm[g].jam*100)/100), 'jam'),'Ganjil = Agu–Jan, Genap = Feb–Jul.'+(part.length ? ' * = sebagian bulan semester masuk periode, jadi belum sebanding.' : ''))+'</div>';
   $('#rvGraf').innerHTML = h;
   $('#rvGraf').querySelectorAll('[data-dl]').forEach(b => b.onclick = () => dlPng(b.dataset.dl, per));
+  const tg = $('#topToggle'); if(tg){ let all = false; tg.onclick = () => { all = !all; $('#gc_topalat').innerHTML = window.__rkTop(all ? 10 : 5); tg.textContent = all ? 'Ringkas' : 'Lihat semua '+top.length; }; }
 }
 function dlPng(id, per){
   const box = $('#gc_'+id), svg = box.querySelector('svg'), cs = getComputedStyle(document.documentElement);
