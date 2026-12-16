@@ -466,6 +466,12 @@ details.tt{background:var(--soft);border-color:var(--line)}details.tt summary{co
   .rkscope .stats.ev4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .evhd .seg{width:100%}.evhd .seg button{flex:1;justify-content:center}
 }
+
+.evfil{align-items:flex-end}.evfil .rkf1 select{min-height:40px;min-width:220px}.evfil .btn{display:inline-flex;gap:6px;align-items:center}
+.evfil .btn .ico{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.evmsg{font-size:13px;flex:1;min-width:200px;text-align:right}
+.evgrid{grid-template-columns:1fr 1fr auto}
+@media(max-width:899px){.evgrid{grid-template-columns:1fr 1fr}.evgrid>div:first-child{grid-column:auto}.evmsg{text-align:left}.evfil .rkf1,.evfil .rkf1 .fl{width:100%}.evfil .rkf1 select{width:100%}.evfil .rkf1 .btn{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -719,21 +725,25 @@ details.tt{background:var(--soft);border-color:var(--line)}details.tt summary{co
       </div>
       <div id="aEval" style="display:none">
         <div class="phead rkhead"><div><h2>Evaluasi Laboratorium (ELoM)</h2><p>Pantau kepuasan pengguna, skor aspek layanan, dan laporan kendala per laboratorium.</p></div>
-          <div class="hact"><button class="btn" id="eRekap" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg> Buat Ringkasan</button><button class="btn pri" id="eAjak" type="button" title="Kirim ajakan ke pemohon booking"><svg class="ico" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg> Kirim Ajakan</button><button class="btn" id="eKeluar" type="button">Keluar</button></div></div>
-        <div class="card evper">
-          <div class="evph"><div class="evpt"><b>Periode Aktif</b><span id="eStat"></span></div><button class="btn lnk" id="ePanBtn" type="button"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> Panduan Sheet ELoM</button></div>
+          <div class="hact"><button class="btn pri" id="eAjak" type="button" title="Kirim ajakan ke pemohon booking"><svg class="ico" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg> Kirim Ajakan</button><button class="btn" id="eKeluar" type="button">Keluar</button></div></div>
+        <div class="rkfil evfil">
+          <div class="rkf1"><span class="fl"><label for="eSem">Lihat hasil periode</label><select id="eSem"></select></span><button class="btn soft" id="eRekap" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg> Salin ke Sheet</button></div>
+          <div id="eMsg" class="muted evmsg"></div>
+        </div>
+        <div id="eOut" class="rkscope"></div>
+        <div class="card evper" id="evSet" style="margin-top:16px">
+          <div class="evph"><div class="evpt"><b>Pengaturan Periode &amp; Tautan</b><span id="eStat"></span></div><button class="btn lnk" id="ePanBtn" type="button"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> Panduan Sheet ELoM</button></div>
           <p class="sub" id="ePan" style="display:none">Satu form untuk semua pengguna lab, dibuka di akhir semester. Lab yang tampil untuk mahasiswa diatur di tab Sheet <b>Peta Evaluasi</b>, daftar lab di <b>Lab Evaluasi</b>. Respons masuk ke tab <b>Respons Evaluasi</b> dan <b>Respons Lab</b>. Email yang sama di periode yang sama: jawaban terbaru yang dihitung.</p>
+          <p class="muted" style="margin:0 0 4px;font-size:13px">Berlaku untuk periode yang dipilih di atas.</p>
           <div class="evgrid">
-            <div><label>Periode</label><select id="eSem"></select></div>
             <div><label>Tanggal buka</label><input id="eBukaT" type="date"></div>
             <div><label>Tanggal tutup</label><input id="eTutupT" type="date"></div>
             <button class="btn pri" id="eSave" type="button">Simpan Periode</button>
           </div>
+          <div id="eSaveMsg" class="muted" style="margin-top:6px"></div>
           <label>Tautan evaluasi untuk dibagikan (grup kelas, WhatsApp, LMS)</label>
           <div class="evlink"><input id="eLink" readonly><button class="btn" id="eCopy" type="button"><svg class="ico" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg> Salin</button></div>
-          <div id="eMsg" class="muted" style="margin-top:8px"></div>
         </div>
-        <div id="eOut" class="rkscope"></div>
       </div>
       <div id="aKatalog" style="display:none">
         <div class="card">
@@ -1209,20 +1219,21 @@ const eErr = e => { $('#eMsg').innerHTML = '<span class="err">'+esc(e.message)+'
 function eShow(r){
   const cur = $('#eSem').value || r.periode;
   const opsi = r.opsiPeriode.indexOf(r.periode) >= 0 ? r.opsiPeriode : [r.periode].concat(r.opsiPeriode);
-  $('#eSem').innerHTML = opsi.map(x => '<option'+(x === r.periode ? ' selected' : '')+'>'+esc(x)+'</option>').join('');
+  const pilih = opsi.indexOf(cur) >= 0 ? cur : r.periode;
+  $('#eSem').innerHTML = opsi.map(x => '<option'+(x === pilih ? ' selected' : '')+'>'+esc(x)+'</option>').join('');
   $('#eBukaT').value = r.buka || ''; $('#eTutupT').value = r.tutup || '';
   $('#eStat').innerHTML = '<span class="pill evst '+(r.status === 'Dibuka' ? 'on' : '')+'"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="'+(r.status === 'Dibuka' ? 'M8 11V7a4 4 0 0 1 7.5-2' : 'M8 11V7a4 4 0 0 1 8 0v4')+'"/></svg>'+esc(r.status)+'</span>';
   $('#eLink').value = r.link || '(alamat web app belum terdeteksi; isi CONFIG.APP_URL)';
   $('#eMsg').textContent = r.periode+' · '+r.responden+' responden aktif'+(r.seragam ? ' ('+r.seragam+' berjawaban seragam, tidak dihitung)' : '')+' · '+r.jumlahLab+' lab.';
 }
 async function eStatus(){
-  try{ eShow(await call('adminEvalStatus', S.pin)); }catch(e){ eErr(e); }
+  try{ const first = !$('#eOut').innerHTML; eShow(await call('adminEvalStatus', S.pin)); if(first) eLoad(false); }catch(e){ eErr(e); }
 }
 $('#ePanBtn').onclick = () => { const x = $('#ePan'); x.style.display = x.style.display === 'none' ? 'block' : 'none'; };
 $('#eKeluar').onclick = () => $('#aOut').click();
 $('#eSave').onclick = async () => {
-  try{ const r = await call('adminEvalSimpan', S.pin, $('#eSem').value, $('#eBukaT').value, $('#eTutupT').value); S.init.evaluasi = { siap: true, status: r.status, periode: r.periode, buka: r.buka, tutup: r.tutup, link: r.link }; eShow(r); $('#eMsg').textContent = 'Tersimpan. '+$('#eMsg').textContent; }
-  catch(e){ eErr(e); }
+  try{ const r = await call('adminEvalSimpan', S.pin, $('#eSem').value, $('#eBukaT').value, $('#eTutupT').value); S.init.evaluasi = { siap: true, status: r.status, periode: r.periode, buka: r.buka, tutup: r.tutup, link: r.link }; eShow(r); $('#eSaveMsg').textContent = 'Tersimpan.'; }
+  catch(e){ $('#eSaveMsg').innerHTML = '<span class="err">'+esc(e.message)+'</span>'; }
 };
 $('#eCopy').onclick = async () => {
   const v = $('#eLink').value;
@@ -1237,16 +1248,18 @@ $('#eAjak').onclick = async () => {
   catch(e){ eErr(e); }
   b.disabled = false;
 };
-$('#eRekap').onclick = async () => {
+$('#eSem').onchange = () => eLoad(false);
+$('#eRekap').onclick = () => eLoad(true);
+async function eLoad(tulis){
   $('#eOut').innerHTML = '<p class="muted">Memuat…</p>';
   try{
-    const d = await call('adminEvalRingkasan', S.pin, $('#eSem').value);
+    const d = await call('adminEvalRingkasan', S.pin, $('#eSem').value, tulis);
     const cls = x => (x === '' || x == null) ? '' : (x >= 4 ? 'ev-g' : (x >= 3 ? 'ev-y' : 'ev-r'));
     const f = x => (x === '' || x == null) ? '–' : String(x).replace('.', ',');
     const bd = x => (x === '' || x == null) ? '–' : (x > 0 ? '+' : '')+f(x);
     const R = d.responden;
     const th = '<div class="card"><b>Ringkasan '+esc(d.periode)+'</b><div class="muted">Responden dihitung: '+R.dipakai+' (mahasiswa '+R.mhs+', dosen '+R.dosen+', peneliti luar '+R.peneliti+', lainnya '+R.lain+')'+
-      (R.seragam ? ' · '+R.seragam+' dikeluarkan karena semua nilai sama' : '')+'. Ringkasan lengkap sudah ditulis ke tab <b>Ringkasan Evaluasi</b> di Sheet.</div></div>'+
+      (R.seragam ? ' · '+R.seragam+' dikeluarkan karena semua nilai sama' : '')+'. '+(tulis ? 'Ringkasan lengkap sudah ditulis ke tab <b>Ringkasan Evaluasi</b> di Sheet.' : 'Hanya ditampilkan di web; tekan <b>Salin ke Sheet</b> bila perlu ditulis ke tab <b>Ringkasan Evaluasi</b>.')+'</div></div>'+
       '<div class="day-h">Tabel 1. Penilaian per lab (skor rata-rata 1–5)</div><div class="tblw"><table class="tbl"><thead><tr><th>Lab</th><th>Kelengkapan</th><th>Jumlah</th><th>Kebersihan</th><th>K3</th><th>Rata-rata</th><th>% baik</th><th>n (mhs/dosen+peneliti)</th><th>Beda'+(d.sebelum ? ' dari '+esc(d.sebelum) : '')+'</th></tr></thead><tbody>'+
       d.tabel1.map(r => '<tr><td>'+esc(r.nama)+(r.terbatas && r.n ? ' <span class="tag m">data terbatas</span>' : '')+'</td>'+r.aspek.map(x => '<td class="n '+cls(x)+'">'+f(x)+'</td>').join('')+
         '<td class="n '+cls(r.rata)+'"><b>'+f(r.rata)+'</b></td><td class="n">'+(r.persenBaik === '' ? '–' : r.persenBaik+'%')+'</td><td class="n">'+r.n+' ('+r.mhs+'/'+r.dp+')</td><td class="n">'+bd(r.beda)+'</td></tr>').join('')+
@@ -1258,7 +1271,7 @@ $('#eRekap').onclick = async () => {
       (d.saran.length ? '<div class="card" style="margin-top:8px"><b>Kebutuhan alat/bahan dan saran</b><ul style="margin:6px 0 0;padding-left:18px">'+d.saran.map(k => '<li>'+esc(k.teks)+' <span class="muted">['+esc(k.sumber)+']</span></li>').join('')+'</ul></div>' : '');
     $('#eOut').innerHTML = '<div class="evhd"><div class="evht"><b>Hasil Evaluasi '+esc(d.periode)+'</b>'+(d.sebelum ? '<span class="pill evb">Pembanding: '+esc(d.sebelum)+'</span>' : '')+'</div><div class="seg"><button id="evG" class="on"><svg class="ico" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Grafik</button><button id="evT"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Tabel</button></div></div><div id="evTab" style="display:none">'+th+'</div><div id="evGraf"></div>';
     $('#evT').onclick = () => evalView('T', d); $('#evG').onclick = () => evalView('G', d); evalView('G', d);
-    $('#eMsg').textContent = 'Ringkasan ditulis ke tab "Ringkasan Evaluasi".';
+    $('#eMsg').textContent = tulis ? 'Tersalin ke tab "Ringkasan Evaluasi" di Sheet.' : 'Hanya ditampilkan di web, belum disalin ke Sheet.';
   }catch(e){ $('#eOut').innerHTML = '<p class="err">'+esc(e.message)+'</p>'; }
 };
 
