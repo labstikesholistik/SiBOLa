@@ -398,13 +398,13 @@ details.tt{background:var(--soft);border-color:var(--line)}details.tt summary{co
 .rkfil .seg{background:var(--soft2);padding:3px;gap:2px;border-radius:8px}
 .rkfil .seg button{background:none;border-radius:6px;padding:7px 16px;font-weight:600;color:var(--muted)}
 .rkfil .seg button.on{background:#0037b0;color:#fff}
-#rOut .stats.rkkpi{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 16px}
-#rOut .stat{display:grid;grid-template-columns:1fr auto;grid-template-areas:"l i" "n n";gap:10px 6px;padding:14px 16px;border-radius:12px;align-items:start}
-#rOut .stat span{grid-area:l;font-size:12px;font-weight:600;color:var(--muted)}
-#rOut .stat .ico{grid-area:i;width:22px;height:22px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#rOut .stat b{grid-area:n;font-family:Alata,'Instrument Sans',sans-serif;font-weight:400;font-size:30px;line-height:1.1}
-#rOut .stat.amb b{color:#9b4500}#rOut .stat.blu b{color:#0037b0}
-@media(prefers-color-scheme:dark){#rOut .stat.amb b{color:#ffb68a}#rOut .stat.blu b{color:#b7c4ff}}
+.rkscope .stats.rkkpi{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.rkscope .stat{display:grid;grid-template-columns:1fr auto;grid-template-areas:"l i" "n n";gap:10px 6px;padding:14px 16px;border-radius:12px;align-items:start}
+.rkscope .stat span{grid-area:l;font-size:12px;font-weight:600;color:var(--muted)}
+.rkscope .stat .ico{grid-area:i;width:22px;height:22px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rkscope .stat b{grid-area:n;font-family:Alata,'Instrument Sans',sans-serif;font-weight:400;font-size:30px;line-height:1.1}
+.rkscope .stat.amb b{color:#9b4500}.rkscope .stat.blu b{color:#0037b0}
+@media(prefers-color-scheme:dark){.rkscope .stat.amb b{color:#ffb68a}.rkscope .stat.blu b{color:#b7c4ff}}
 .rkrow{display:grid;gap:16px;margin:0 0 16px}
 .rkrow.r1{grid-template-columns:2fr 1fr}.rkrow.r2{grid-template-columns:1fr 1fr}.rkrow.r3{grid-template-columns:repeat(3,minmax(0,1fr))}.rkrow.r4{grid-template-columns:1fr}
 .rkrow>.gcard{margin:0;min-width:0;border-radius:12px;padding:16px}
@@ -415,18 +415,56 @@ details.tt{background:var(--soft);border-color:var(--line)}details.tt summary{co
 .gcard .gh .btn.lnk{background:none;border:0;color:#0037b0;font-weight:600;margin-left:auto}
 .gcard .gh .btn .ico{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .gcard .gn{background:var(--soft2);border-radius:8px;padding:10px 12px;font-size:13px;margin-top:10px;color:var(--text)}
-#rOut .day-h{font-family:Alata,'Instrument Sans',sans-serif;font-weight:400;font-size:17px}
+.rkscope .day-h{font-family:Alata,'Instrument Sans',sans-serif;font-weight:400;font-size:17px}
 .rkhead{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:start}
 .rkhead .hact{grid-column:2;grid-row:1/3;display:flex;gap:8px;align-items:center}
 #gc_semester svg{max-width:640px;margin:0 auto}
-#rOut .stat{align-content:space-between}
+.rkscope .stat{align-content:space-between}
 @media(max-width:899px){
   .rkhead{display:block}#rKeluar{display:none}
   .rkfil{padding:12px}.rkfil .seg{width:100%}.rkfil .seg button{flex:1}
-  #rOut .stats.rkkpi{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  #rOut .stats.rkkpi .stat:nth-child(5){grid-column:1/-1}
-  #rOut .stat b{font-size:26px}
+  .rkscope .stats.rkkpi{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .rkscope .stats.rkkpi .stat:nth-child(5){grid-column:1/-1}
+  .rkscope .stat b{font-size:26px}
   .rkrow.r1,.rkrow.r2,.rkrow.r3{grid-template-columns:1fr}
+}
+
+.rkscope .stats.ev4{grid-template-columns:repeat(4,minmax(0,1fr))}
+#eOut .rkrow{align-items:start}
+#gc_e_resp svg{max-width:320px;margin:0 auto}
+.rkscope .stat.grn b{color:#006a63}
+.rkscope .stat.warn{background:#fdf3e3;border-color:#c9741a}.rkscope .stat.warn b{color:#9b4500}.rkscope .stat.warn .ico{stroke:#9b4500}
+@media(prefers-color-scheme:dark){.rkscope .stat.grn b{color:#72f7ea}.rkscope .stat.warn{background:#3a2208;border-color:#b45309}.rkscope .stat.warn b{color:#ffdbca}}
+.evper{padding:16px;border-radius:12px;margin:0 0 16px}
+.evph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.evpt{display:flex;align-items:center;gap:10px}.evpt b{font-family:Alata,'Instrument Sans',sans-serif;font-weight:400;font-size:17px}
+.evper .btn.lnk,.gcard .btn.lnk{background:none;border:0;color:#0037b0;font-weight:600;font-size:13px;display:inline-flex;gap:5px;align-items:center;min-height:0;padding:4px 6px}
+.evper .btn .ico,.hact .btn .ico{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.evper label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+.evgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:12px;align-items:end}
+.evgrid label{margin-top:0}.evgrid .btn{min-height:42px}
+.evlink{display:flex;gap:8px}.evlink input{flex:1;min-width:0;font-family:'Red Hat Mono',ui-monospace,monospace;font-size:13px;background:var(--soft2)}
+.evlink .btn{display:inline-flex;gap:6px;align-items:center}
+.pill.evst{gap:5px}.pill.evst.on{background:#cdeee9;color:#00504a}.pill.evst .ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.pill.evb{background:var(--soft2);color:var(--muted)}.pill.evb.amb{background:#ffdcbd;color:#6b3000}
+.evhd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px}
+.evht{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.evht b{font-family:Alata,'Instrument Sans',sans-serif;font-weight:400;font-size:18px}
+.evhd .seg{background:var(--soft2);padding:3px;gap:2px;border-radius:8px}
+.evhd .seg button{background:none;border-radius:6px;padding:7px 16px;font-weight:600;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+.evhd .seg button.on{background:#0037b0;color:#fff}
+.evhd .seg .ico{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.evcol{display:flex;flex-direction:column;gap:16px;min-width:0}.evcol>.gcard{margin:0}
+.evkl{display:flex;flex-direction:column;margin-top:6px}
+.evki{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.evki:last-child{border:0}
+.evki b{display:block;font-size:14px}.evki span:not(.pill){display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.evki .pill{flex:none}
+@media(prefers-color-scheme:dark){.pill.evst.on{background:#00504a;color:#72f7ea}.pill.evb.amb{background:#763300;color:#ffdbca}}
+@media(max-width:899px){
+  #eKeluar{display:none}
+  .evgrid{grid-template-columns:1fr 1fr}.evgrid>div:first-child{grid-column:1/-1}.evgrid .btn{grid-column:1/-1}
+  .evlink{flex-direction:column}.evlink .btn{background:#0037b0;color:#fff;border-color:#0037b0;justify-content:center}
+  .rkscope .stats.ev4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .evhd .seg{width:100%}.evhd .seg button{flex:1;justify-content:center}
 }
 </style>
 </head>
@@ -635,7 +673,7 @@ details.tt{background:var(--soft);border-color:var(--line)}details.tt summary{co
           <div class="seg" id="rkTog" style="display:none"><button id="rvG" class="on"><svg class="ico" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Grafik</button><button id="rvT"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>Tabel</button></div>
         </div>
         <div id="rMsg" class="muted" style="margin:0 0 8px"></div>
-        <div id="rOut"></div>
+        <div id="rOut" class="rkscope"></div>
         <div class="card" style="margin-top:16px">
           <b>Riwayat jadwal (termasuk arsip)</b>
           <div class="muted" style="font-size:13px">Lihat jadwal tanggal tertentu, juga yang sudah diarsipkan.</div>
@@ -680,27 +718,22 @@ details.tt{background:var(--soft);border-color:var(--line)}details.tt summary{co
         </div>
       </div>
       <div id="aEval" style="display:none">
-        <div class="card">
-          <b>Evaluasi laboratorium (ELoM)</b>
-          <p class="sub">Satu form untuk semua pengguna lab, dibuka di akhir semester. Lab yang tampil untuk mahasiswa diatur di tab Sheet <b>Peta Evaluasi</b>, daftar lab di <b>Lab Evaluasi</b>. Respons masuk ke tab <b>Respons Evaluasi</b> dan <b>Respons Lab</b>. Email yang sama di periode yang sama: jawaban terbaru yang dihitung.</p>
-          <div class="row2">
-            <div><label style="margin-top:0">Periode</label><select id="eSem"></select></div>
-            <div><label style="margin-top:0">Status</label><div id="eStat" style="padding:9px 0"></div></div>
-          </div>
-          <div class="row2">
+        <div class="phead rkhead"><div><h2>Evaluasi Laboratorium (ELoM)</h2><p>Pantau kepuasan pengguna, skor aspek layanan, dan laporan kendala per laboratorium.</p></div>
+          <div class="hact"><button class="btn" id="eRekap" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg> Buat Ringkasan</button><button class="btn pri" id="eAjak" type="button" title="Kirim ajakan ke pemohon booking"><svg class="ico" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg> Kirim Ajakan</button><button class="btn" id="eKeluar" type="button">Keluar</button></div></div>
+        <div class="card evper">
+          <div class="evph"><div class="evpt"><b>Periode Aktif</b><span id="eStat"></span></div><button class="btn lnk" id="ePanBtn" type="button"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg> Panduan Sheet ELoM</button></div>
+          <p class="sub" id="ePan" style="display:none">Satu form untuk semua pengguna lab, dibuka di akhir semester. Lab yang tampil untuk mahasiswa diatur di tab Sheet <b>Peta Evaluasi</b>, daftar lab di <b>Lab Evaluasi</b>. Respons masuk ke tab <b>Respons Evaluasi</b> dan <b>Respons Lab</b>. Email yang sama di periode yang sama: jawaban terbaru yang dihitung.</p>
+          <div class="evgrid">
+            <div><label>Periode</label><select id="eSem"></select></div>
             <div><label>Tanggal buka</label><input id="eBukaT" type="date"></div>
             <div><label>Tanggal tutup</label><input id="eTutupT" type="date"></div>
-          </div>
-          <div class="bar" style="margin:10px 0 0">
-            <button class="btn pri" id="eSave">Simpan periode</button>
-            <button class="btn" id="eRekap">Buat ringkasan</button>
-            <button class="btn" id="eAjak">Kirim ajakan ke pemohon booking</button>
+            <button class="btn pri" id="eSave" type="button">Simpan Periode</button>
           </div>
           <label>Tautan evaluasi untuk dibagikan (grup kelas, WhatsApp, LMS)</label>
-          <div class="bar" style="margin:4px 0 0"><input id="eLink" readonly style="flex:1;min-width:0"><button class="btn" id="eCopy">Salin</button></div>
+          <div class="evlink"><input id="eLink" readonly><button class="btn" id="eCopy" type="button"><svg class="ico" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg> Salin</button></div>
           <div id="eMsg" class="muted" style="margin-top:8px"></div>
         </div>
-        <div id="eOut"></div>
+        <div id="eOut" class="rkscope"></div>
       </div>
       <div id="aKatalog" style="display:none">
         <div class="card">
@@ -1178,13 +1211,15 @@ function eShow(r){
   const opsi = r.opsiPeriode.indexOf(r.periode) >= 0 ? r.opsiPeriode : [r.periode].concat(r.opsiPeriode);
   $('#eSem').innerHTML = opsi.map(x => '<option'+(x === r.periode ? ' selected' : '')+'>'+esc(x)+'</option>').join('');
   $('#eBukaT').value = r.buka || ''; $('#eTutupT').value = r.tutup || '';
-  $('#eStat').innerHTML = '<span class="tag '+(r.status === 'Dibuka' ? 'd' : 'm')+'" style="margin-left:0">'+esc(r.status)+'</span>';
+  $('#eStat').innerHTML = '<span class="pill evst '+(r.status === 'Dibuka' ? 'on' : '')+'"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="'+(r.status === 'Dibuka' ? 'M8 11V7a4 4 0 0 1 7.5-2' : 'M8 11V7a4 4 0 0 1 8 0v4')+'"/></svg>'+esc(r.status)+'</span>';
   $('#eLink').value = r.link || '(alamat web app belum terdeteksi; isi CONFIG.APP_URL)';
   $('#eMsg').textContent = r.periode+' · '+r.responden+' responden aktif'+(r.seragam ? ' ('+r.seragam+' berjawaban seragam, tidak dihitung)' : '')+' · '+r.jumlahLab+' lab.';
 }
 async function eStatus(){
   try{ eShow(await call('adminEvalStatus', S.pin)); }catch(e){ eErr(e); }
 }
+$('#ePanBtn').onclick = () => { const x = $('#ePan'); x.style.display = x.style.display === 'none' ? 'block' : 'none'; };
+$('#eKeluar').onclick = () => $('#aOut').click();
 $('#eSave').onclick = async () => {
   try{ const r = await call('adminEvalSimpan', S.pin, $('#eSem').value, $('#eBukaT').value, $('#eTutupT').value); S.init.evaluasi = { siap: true, status: r.status, periode: r.periode, buka: r.buka, tutup: r.tutup, link: r.link }; eShow(r); $('#eMsg').textContent = 'Tersimpan. '+$('#eMsg').textContent; }
   catch(e){ eErr(e); }
@@ -1221,8 +1256,8 @@ $('#eRekap').onclick = async () => {
       (d.kendala.length ? '<div class="card" style="margin-top:8px"><b>Kendala utama</b><ul style="margin:6px 0 0;padding-left:18px">'+d.kendala.map(k => '<li>'+esc(k.lab)+': '+esc(k.tema)+' ('+k.jumlah+')'+(k.kutipan ? ' <span class="muted">— '+esc(k.kutipan)+'</span>' : '')+'</li>').join('')+'</ul></div>' : '')+
       (d.k3.length ? '<div class="card" style="margin-top:8px"><b>Kejadian K3 dilaporkan</b><ul style="margin:6px 0 0;padding-left:18px">'+d.k3.map(k => '<li><span class="tag x" style="margin-left:0">'+esc(k.jenis)+'</span> '+esc(k.lab)+': '+esc(k.teks)+'</li>').join('')+'</ul></div>' : '')+
       (d.saran.length ? '<div class="card" style="margin-top:8px"><b>Kebutuhan alat/bahan dan saran</b><ul style="margin:6px 0 0;padding-left:18px">'+d.saran.map(k => '<li>'+esc(k.teks)+' <span class="muted">['+esc(k.sumber)+']</span></li>').join('')+'</ul></div>' : '');
-    $('#eOut').innerHTML = '<div class="rtog"><button id="evT" class="on">Tabel</button><button id="evG">Grafik</button></div><div id="evTab">'+th+'</div><div id="evGraf" style="display:none"></div>';
-    $('#evT').onclick = () => evalView('T', d); $('#evG').onclick = () => evalView('G', d);
+    $('#eOut').innerHTML = '<div class="evhd"><div class="evht"><b>Hasil Evaluasi '+esc(d.periode)+'</b>'+(d.sebelum ? '<span class="pill evb">Pembanding: '+esc(d.sebelum)+'</span>' : '')+'</div><div class="seg"><button id="evG" class="on"><svg class="ico" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Grafik</button><button id="evT"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Tabel</button></div></div><div id="evTab" style="display:none">'+th+'</div><div id="evGraf"></div>';
+    $('#evT').onclick = () => evalView('T', d); $('#evG').onclick = () => evalView('G', d); evalView('G', d);
     $('#eMsg').textContent = 'Ringkasan ditulis ke tab "Ringkasan Evaluasi".';
   }catch(e){ $('#eOut').innerHTML = '<p class="err">'+esc(e.message)+'</p>'; }
 };
@@ -1521,7 +1556,7 @@ $('#hGo').onclick = riwayatLoad; $('#hLab').onchange = riwayatLoad;
 $('#hPrev').onclick = () => riwayatGeser(-1); $('#hNext').onclick = () => riwayatGeser(1);
 /* ---------- rekap ---------- */
 function showAdminSub(w){
-  $('#p-admin').classList.toggle('rk', w === 'r');
+  $('#p-admin').classList.toggle('rk', w === 'r' || w === 'e');
   $('#aArsip').style.display = w === 'x' ? 'block' : 'none'; $('#sX').classList.toggle('on', w === 'x');
   $('#aDash').style.display = w === 'd' ? 'block' : 'none'; $('#sD').classList.toggle('on', w === 'd');
   document.querySelectorAll('#sideSub button').forEach(x => x.classList.toggle('on', x.dataset.w === w));
@@ -1591,22 +1626,32 @@ function evalView(v, d){
   if(v==='G') renderEvalGrafik(d);
 }
 function renderEvalGrafik(d){
-  const R = d.responden, per = 'Evaluasi '+d.periode, f = x => String(Math.round(x*100)/100).replace('.', ',');
+  const R = d.responden, per = 'Evaluasi '+d.periode, fx = x => Number(x).toFixed(2).replace('.', ',');
   const ok = x => x !== '' && x != null;
   const labs = d.tabel1.filter(r => ok(r.rata));
   const avg = a => { const v = a.filter(x => typeof x === 'number'); return v.length ? v.reduce((p,q)=>p+q,0)/v.length : 0; };
   const asp = ['Kelengkapan alat/bahan','Jumlah alat/bahan','Kebersihan','K3'].map((n,i) => ({n:n, v:Math.round(avg(d.tabel1.map(r=>r.aspek[i]))*100)/100}));
   const t3 = d.tabel3.filter(r => r.kode !== 'M3' && ok(r.nilai)).map(r => ({n:r.butir, v:r.nilai, x:'n='+r.n}));
-  const kpi = (v,l) => '<div class="stat"><b>'+esc(String(v).replace('.',','))+'</b><span>'+esc(l)+'</span></div>';
-  let h = '<div class="muted" style="margin:6px 0">'+esc(per)+(d.sebelum ? ' · pembanding: '+esc(d.sebelum) : '')+'</div><div class="stats">'
-    + kpi(R.dipakai,'Responden dihitung')+kpi(labs.length ? f(avg(labs.map(r=>r.rata))) : '–','Skor rata-rata (1–5)')+kpi(labs.length,'Lab dinilai')+kpi(d.kendala.length,'Jenis kendala')+'</div><div class="ggrid">';
-  h += gCard('e_lab','Skor rata-rata per laboratorium (1–5)',labs.length ? gHbar(labs.map(r=>({n:r.nama,v:r.rata,x:'n='+r.n+(r.terbatas ? ' (terbatas)' : '')})),'',5) : svgWrap(560,60,gtx(10,30,'Belum ada data')),'Skala 1–5. Lab dengan n < '+d.minN+' bertanda data terbatas.');
-  h += gCard('e_aspek','Skor per aspek (rata-rata semua lab)',gHbar(asp,'',5),'Rata-rata dari skor tiap lab.');
-  h += gCard('e_baik','Persentase penilaian baik (skor ≥ 4) per lab',gHbar(d.tabel1.filter(r=>ok(r.persenBaik) && r.n > 0).map(r=>({n:r.nama,v:r.persenBaik,x:'n='+r.n})),'%',100),'');
-  h += gCard('e_resp','Responden menurut jenis',gDonut([{n:'Mahasiswa',v:R.mhs},{n:'Dosen',v:R.dosen},{n:'Peneliti luar',v:R.peneliti},{n:'Lainnya',v:R.lain}]),R.seragam ? R.seragam+' respons dikeluarkan karena semua nilai sama.' : '');
-  if(t3.length) h += gCard('e_butir','Butir khusus dan layanan umum (1–5)',gHbar(t3,'',5),'');
-  if(d.kendala.length) h += gCard('e_kendala','Kendala utama dilaporkan',gHbar(d.kendala.slice(0,8).map(k=>({n:k.lab+': '+k.tema,v:k.jumlah})),'laporan'),'Delapan teratas.');
-  h += '</div>';
+  const sc = v => v >= 4 ? '#006a63' : v >= 3.5 ? '#0037b0' : v >= 3 ? '#a14a00' : '#ba1a1a';
+  const kpi = (v,l,cls) => rkStat(String(v).replace('.',','), l, cls);
+  const nTer = d.tabel1.filter(r => r.n > 0 && r.terbatas).length, nAda = d.tabel1.filter(r => r.n > 0).length;
+  let h = '<div class="stats rkkpi ev4">'
+    + kpi(R.dipakai,'Responden dihitung')+kpi(labs.length ? f2(avg(labs.map(r=>r.rata))) : '–','Skor rata-rata (1–5)','blu')+kpi(labs.length,'Lab dinilai','grn')+kpi(d.kendala.length,'Jenis kendala','warn')+'</div>';
+  function f2(x){ return String(Math.round(x*100)/100).replace('.', ','); }
+  h += '<div class="rkrow r2">';
+  h += gCard('e_lab','Skor & Penilaian Baik per Lab',labs.length ? gHbarPro(labs.map(r => ({n:r.nama, sub:'n='+r.n+(r.terbatas ? ' · terbatas' : ''), v:r.rata, right:fx(r.rata)+' / 5', rc:sc(r.rata), c:sc(r.rata), badge: ok(r.persenBaik) && r.n > 0 ? {t:r.persenBaik+'% baik', bg: r.persenBaik >= 50 ? '#cdeee9' : '#ffdcbd', c: r.persenBaik >= 50 ? '#00504a' : '#6b3000'} : null})), 5, 560) : svgWrap(560,60,gtx(10,30,'Belum ada data')),'Skala 1–5. Persentase penilaian baik = skor ≥ 4. Lab dengan n < '+d.minN+' bertanda data terbatas.'+(nAda && nTer === nAda ? ' Seluruh lab saat ini memiliki jumlah responden terbatas.' : ''),'Skala 1–5 · Persentase skor ≥ 4');
+  h += gCard('e_aspek','Skor per Aspek (Rata-rata)',gHbarPro(asp.map(x => ({n:x.n, v:x.v, right:fx(x.v), rc:sc(x.v), c:sc(x.v)})), 5, 560),'Rata-rata dari skor tiap lab.','Gabungan penilaian seluruh laboratorium (skala 1–5)');
+  h += '</div><div class="rkrow r2">';
+  h += t3.length ? gCard('e_butir','Butir Khusus & Layanan Umum',gHbarPro(t3.map(x => ({n:x.n, sub:x.x, v:x.v, right:fx(x.v), rc:sc(x.v), c:sc(x.v)})), 5, 560),'','Skor rata-rata per pertanyaan kuesioner (1–5)') : '<div></div>';
+  h += '<div class="evcol">';
+  if(d.kendala.length){
+    const kd = d.kendala.slice(0,8);
+    h += '<div class="gcard"><div class="gh"><div><b>Kendala Utama Dilaporkan</b><div class="gsub">Temuan yang perlu ditindaklanjuti pengelola</div></div><span class="pill evb amb">'+d.kendala.length+' Temuan</span></div><div class="evkl">'
+      + kd.map(k => '<div class="evki"><div><b>'+esc(k.lab)+'</b><span>'+esc(k.tema)+'</span></div><span class="pill evb">'+esc(String(k.jumlah))+' laporan</span></div>').join('')
+      + '</div>'+(d.kendala.length > 8 ? '<div class="gn">Delapan teratas.</div>' : '')+'</div>';
+  }
+  h += gCard('e_resp','Responden Menurut Jenis',gDonutPro([{n:'Mahasiswa',v:R.mhs,c:'#0037b0'},{n:'Dosen',v:R.dosen,c:'#006a63'},{n:'Peneliti luar',v:R.peneliti,c:'#a14a00'},{n:'Lainnya',v:R.lain,c:'#7a7f99'}],'Total'),R.seragam ? R.seragam+' respons dikeluarkan karena semua nilai sama.' : '');
+  h += '</div></div>';
   $('#evGraf').innerHTML = h;
   $('#evGraf').querySelectorAll('[data-dl]').forEach(b => b.onclick = () => dlPng(b.dataset.dl, per));
 }
@@ -1661,6 +1706,10 @@ const RKI = {
   'Total jam booking':'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   'Pengguna unik':'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20a6.5 6.5 0 0 0-3-5.5"/>',
   'Kepatuhan selesai memakai':'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"/>',
+  'Responden dihitung':'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20a6.5 6.5 0 0 0-3-5.5"/>',
+  'Skor rata-rata (1–5)':'<path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z"/>',
+  'Lab dinilai':'<path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/>',
+  'Jenis kendala':'<path d="M12 3 2 20h20zM12 10v4M12 17h.01"/>',
   'Utilisasi rata-rata lab':'<path d="M12 14l4-4"/><path d="M3.3 17a10 10 0 1 1 17.4 0"/>'
 };
 function rkStat(v, l, cls){
@@ -1696,8 +1745,8 @@ function gDonutPro(items, centerLabel){
 function gHbarPro(items, mxFix, W0){ // [{n, sub, v, right, c}]
   const W = W0 || 460, rowH = 50, mx = mxFix || Math.max.apply(null, items.map(i => i.v).concat([1])), bw = W-8;
   let o = '';
-  items.forEach((it,i) => { const y = 6+i*rowH, w = it.v > 0 ? Math.max(6, bw*it.v/mx) : 0, nm = trunc(it.n, 26);
-    o += gtx(4, y+14, nm, {s:13, w:1}) + (it.sub ? gtx(4+nm.length*7.2+8, y+14, it.sub, {s:11, c:'var(--muted)'}) : '') + gmono(W-4, y+14, it.right, {a:'end', s:12})
+  items.forEach((it,i) => { const y = 6+i*rowH, w = it.v > 0 ? Math.max(6, bw*it.v/mx) : 0, nm = trunc(it.n, W > 500 ? 46 : 26);
+    o += gtx(4, y+14, nm, {s:13, w:1}) + (it.sub ? gtx(4+nm.length*7.2+8, y+14, it.sub, {s:11, c:'var(--muted)'}) : '') + gmono(W-4, y+14, it.right, {a:'end', s:12, c:it.rc})+(it.badge ? (()=>{ const bw2 = it.badge.t.length*6.4+16, bx = W-4-it.right.length*7.2-12-bw2; return '<rect x="'+bx+'" y="'+(y+1)+'" width="'+bw2+'" height="18" rx="9" fill="'+it.badge.bg+'"/>'+gtx(bx+bw2/2, y+14, it.badge.t, {a:'middle', s:11, w:1, c:it.badge.c}); })() : '')
       + '<rect x="4" y="'+(y+22)+'" width="'+bw+'" height="10" rx="5" fill="var(--soft2)"/>' + (w ? '<rect x="4" y="'+(y+22)+'" width="'+w+'" height="10" rx="5" fill="'+(it.c || mixBlue(1-i*0.07))+'"/>' : ''); });
   return svgWrap(W, items.length*rowH+10, o);
 }
